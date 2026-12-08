@@ -4,6 +4,7 @@ import type { Photo } from "@/data/worldCup2027";
 // Credit, licence link and changes are shown on the page as the licences require.
 const ccBy4 = { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" };
 const ccBy2 = { name: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/" };
+const ccBy3 = { name: "CC BY 3.0", url: "https://creativecommons.org/licenses/by/3.0/" };
 const ccBySa4 = { name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" };
 
 export const groundPhotos: Record<string, Photo> = {
@@ -37,4 +38,7 @@ export const groundPhotos: Record<string, Photo> = {
   "harare-sports-club": { src: "/photos/harare-sports-club.webp", alt: "The Harare skyline seen from Chiremba Road", credit: "Photo: Itaisibanda / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:View_of_Harare_from_Chiremba_road.jpg", license: ccBySa4 },
   "mangaung-oval-bloemfontein": { src: "/photos/mangaung-oval-bloemfontein.webp", alt: "The main stand and dugouts at Mangaung Oval", credit: "Photo: Walmaul / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Mangaung_Oval_1.jpg", license: ccBySa4 },
   "buffalo-park-kugompo": { src: "/photos/buffalo-park-kugompo.webp", alt: "Looking over KuGompo City (East London) to the sea", credit: "Photo: South African Tourism / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:East_London,_Eastern_Cape,_South_Africa_(20323582049).jpg", license: ccBy2 },
+  "namibia-cricket-ground-windhoek": { src: "/photos/namibia-cricket-ground-windhoek.webp", alt: "Christ Church (Christuskirche), Windhoek", credit: "Photo: Diego Delso / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Iglesia_de_Cristo,_Windhoek,_Namibia,_2018-08-04,_DD_02.jpg", license: ccBySa4 },
+  "queens-sports-club-bulawayo": { src: "/photos/queens-sports-club-bulawayo.webp", alt: "Bulawayo City Hall and its gardens", credit: "Photo: Scott.wheeler / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Bulawayo_City_Hall.jpg", license: ccBy3 },
+  "victoria-falls": { src: "/photos/victoria-falls.webp", alt: "Victoria Falls from the Zimbabwe side", credit: "Photo: Bernard Gagnon / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Victoria_Falls,_Zimbabwe_01.jpg", license: ccBySa4 },
 };
