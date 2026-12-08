@@ -28,8 +28,8 @@ export const menu: MenuSection[] = [
   {
     label: "International",
     items: [
-      { label: "Proteas home Tests & ODIs", note: "South Africa's 2027/28 season" },
-      { label: "Touring South Africa", note: "Tests at the Wanderers, Newlands, Kingsmead…" },
+      { label: "England in South Africa", href: "/england-tour-2026-27/", note: "3 Tests & 3 ODIs · 17 Dec – 15 Jan" },
+      { label: "Proteas home Tests & ODIs", note: "More South Africa home series" },
       { label: "Big Test grounds abroad", note: "Lord's, the MCG, Eden Gardens and more" },
     ],
   },

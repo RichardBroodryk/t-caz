@@ -11,6 +11,7 @@ import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
 import { franchiseAt, sa20 } from "@/data/sa20";
 import Sa20Fixtures from "@/components/Sa20Fixtures";
+import { englandTour, tourDates, tourTitle } from "@/data/englandTour";
 
 type Params = { slug: string };
 
@@ -37,6 +38,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
   if (!g) notFound();
   const place = `${g.city}, ${g.country}`;
   const franchise = franchiseAt(g.slug);
+  const engHere = englandTour.filter((m) => m.groundSlug === g.slug);
 
   return (
     <>
@@ -175,6 +177,20 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
           <WcFixtures groundSlug={g.slug} />
         </div>
       </section>
+
+      {engHere.length > 0 && (
+        <section style={{ paddingTop: 0 }}>
+          <div className="container">
+            <h2 className="section-title">England in South Africa 2026/27 at {g.name}</h2>
+            <ul className="list">
+              {engHere.map((m) => (
+                <li key={m.label}><strong>{tourTitle(m)}</strong><span>{tourDates(m)}{m.note ? ` · ${m.note}` : ""}</span></li>
+              ))}
+            </ul>
+            <p style={{ marginTop: 12 }}><Link href="/england-tour-2026-27/">England tour guide →</Link></p>
+          </div>
+        </section>
+      )}
 
       {franchise && (
         <section style={{ paddingTop: 0 }}>

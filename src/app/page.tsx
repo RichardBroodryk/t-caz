@@ -84,13 +84,14 @@ export default function HomePage() {
 
       <section style={{ paddingTop: 0 }}>
         <div className="container">
-          <h2 className="section-title">Coming next</h2>
+          <h2 className="section-title">More cricket trips</h2>
           <div className="grid">
-            <div className="card">
-              <div className="meta">International</div>
-              <h3>Proteas home Tests</h3>
-              <p>Touring South Africa: Test and ODI guides for every home series.</p>
-            </div>
+            <Link className="card" href="/england-tour-2026-27/">
+              <div className="meta">Live now · from 17 Dec</div>
+              <h3>England in South Africa</h3>
+              <p>Three Tests (incl. Boxing Day and New Year) and three ODIs: dates, grounds and travel.</p>
+              <div className="more">Plan the tour →</div>
+            </Link>
             <Link className="card" href="/sa20/">
               <div className="meta">Live now</div>
               <h3>SA20 2027</h3>
