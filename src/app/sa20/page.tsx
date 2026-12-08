@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { sa20, franchises, sa20KeyFixtures, sa20Sources } from "@/data/sa20";
-import { getGround, formatDate } from "@/data/worldCup2027";
+import { sa20, franchises, sa20Sources } from "@/data/sa20";
+import { getGround } from "@/data/worldCup2027";
+import Sa20Fixtures from "@/components/Sa20Fixtures";
 import TravelEssentials from "@/components/TravelEssentials";
 import SisterBanner from "@/components/SisterBanner";
 
@@ -55,24 +56,11 @@ export default function Sa20Page() {
 
       <section style={{ paddingTop: 0 }}>
         <div className="container">
-          <h2 className="section-title">Key dates</h2>
-          <ul className="fixture-list">
-            {sa20KeyFixtures.map((f) => {
-              const g = getGround(f.groundSlug)!;
-              return (
-                <li key={f.date + f.match}>
-                  <div className="fx-date">{formatDate(f.date)}</div>
-                  <div className="fx-teams">
-                    <strong>{f.match}</strong>
-                    <span><Link href={`/grounds/${g.slug}/`}>{g.name}, {g.city}</Link></span>
-                  </div>
-                  <div className="fx-time">{f.note && <span>{f.note}</span>}</div>
-                </li>
-              );
-            })}
-          </ul>
+          <h2 className="section-title" id="fixtures">All 34 matches</h2>
+          <p className="section-intro">30 league matches and four playoffs. Times shown for South Africa (SAST), the UK and India.</p>
+          <Sa20Fixtures />
           <p className="section-intro" style={{ marginTop: 16 }}>
-            Full fixture list, start times and tickets:{" "}
+            Tickets and any fixture changes:{" "}
             <a href={sa20.officialUrl} target="_blank" rel="noopener">official SA20 site</a>. All
             grounds are on South African time (UTC+2).
           </p>

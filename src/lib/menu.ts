@@ -35,7 +35,7 @@ export const menu: MenuSection[] = [
   {
     label: "Leagues",
     items: [
-      { label: "SA20 2027", href: "/sa20/", note: "17 Jan – 21 Feb 2027 · Final at Newlands" },
+      { label: "SA20 2027", href: "/sa20/", note: "All 34 matches · Final at Newlands 21 Feb" },
       { label: "IPL", note: "India · March – May" },
       { label: "The Hundred", note: "England & Wales · summer" },
       { label: "Big Bash League", note: "Australia · December – January" },

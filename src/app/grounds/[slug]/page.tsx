@@ -9,6 +9,7 @@ import DraftNotice from "@/components/DraftNotice";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
 import { franchiseAt, sa20 } from "@/data/sa20";
+import Sa20Fixtures from "@/components/Sa20Fixtures";
 
 type Params = { slug: string };
 
@@ -165,6 +166,17 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
           </div>
         </div>
       </section>
+
+      {franchise && (
+        <section style={{ paddingTop: 0 }}>
+          <div className="container">
+            <h2 className="section-title">SA20 2027 matches at {g.name}</h2>
+            <p className="section-intro">{franchise.name} home matches{["boland-park-paarl", "wanderers-johannesburg", "newlands-cape-town"].includes(g.slug) ? " and playoffs" : ""}, {sa20.datesLabel}.</p>
+            <Sa20Fixtures groundSlug={g.slug} />
+            <p style={{ marginTop: 12 }}><Link href="/sa20/">Full SA20 guide →</Link></p>
+          </div>
+        </section>
+      )}
 
       {g.goodToKnow && (
         <section style={{ paddingTop: 0 }}>
