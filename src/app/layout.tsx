@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import Script from "next/script";
 import MainNav from "@/components/MainNav";
 import "./globals.css";
 import { site } from "@/lib/site";
@@ -56,6 +57,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </header>
 
         <main>{children}</main>
+
+        {/* Travelpayouts Drive (T-CAZ project, marker 613822): turns partner
+            links into T-CAZ affiliate links. Same file as the dashboard snippet. */}
+        <Script
+          id="travelpayouts-drive"
+          src="https://emrldtp.com/NjEzODIy.js?t=613822"
+          strategy="afterInteractive"
+          data-cmp-ab="2"
+        />
 
         <footer className="site-footer">
           <div className="container footer-grid">

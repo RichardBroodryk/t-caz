@@ -49,9 +49,14 @@ export default function AboutPage() {
           <h2>Privacy</h2>
           <p>
             T-CAZ does not ask you to create an account and does not collect
-            personal information such as your name or email. When you follow a
-            link to a booking partner, that partner&apos;s own privacy policy
-            applies.
+            personal information such as your name or email.
+          </p>
+          <p>
+            To earn commission, T-CAZ uses Travelpayouts, an affiliate network.
+            Its script recognises links to booking partners (for example hotels
+            and tours) and may use cookies or similar technology so that a
+            booking can be credited to T-CAZ. When you follow a link to a
+            booking partner, that partner&apos;s own privacy policy applies.
           </p>
 
           <h2>Accuracy</h2>
