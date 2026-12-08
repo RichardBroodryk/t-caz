@@ -2,4 +2,32 @@ import type { Photo } from "@/data/worldCup2027";
 
 // Hero photos (Wikimedia Commons, CC BY / CC BY-SA / public domain).
 // Credit, licence link and changes are shown on the page as the licences require.
-export const groundPhotos: Record<string, Photo> = {};
+const ccBy4 = { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" };
+const ccBySa4 = { name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" };
+
+export const groundPhotos: Record<string, Photo> = {
+  "newlands-cape-town": {
+    src: "/photos/newlands-cape-town.webp",
+    alt: "Newlands Cricket Ground with Table Mountain behind",
+    credit: "Photo: EGilham / Wikimedia Commons",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Newlands_Cricket_Ground.jpg",
+    license: ccBySa4,
+    modified: "resized",
+  },
+  "wanderers-johannesburg": {
+    src: "/photos/wanderers-johannesburg.webp",
+    alt: "A full Wanderers Stadium during an SA20 match",
+    credit: "Photo: TapticInfo / Wikimedia Commons",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Wanderers_Stadium_2024.jpg",
+    license: ccBy4,
+    modified: "resized",
+  },
+  "supersport-park-centurion": {
+    src: "/photos/supersport-park-centurion.webp",
+    alt: "Pretoria seen from the Union Buildings gardens",
+    credit: "Photo: Ruby D-Brown / Wikimedia Commons",
+    sourceUrl: "https://commons.wikimedia.org/wiki/File:Union_Buildings_Pretoria_01.jpg",
+    license: ccBy4,
+    modified: "resized",
+  },
+};
