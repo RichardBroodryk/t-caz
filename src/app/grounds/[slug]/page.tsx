@@ -8,6 +8,7 @@ import SisterBanner from "@/components/SisterBanner";
 import DraftNotice from "@/components/DraftNotice";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
+import { franchiseAt, sa20 } from "@/data/sa20";
 
 type Params = { slug: string };
 
@@ -33,6 +34,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
   const g = getGround(slug);
   if (!g) notFound();
   const place = `${g.city}, ${g.country}`;
+  const franchise = franchiseAt(g.slug);
 
   return (
     <>
@@ -78,6 +80,20 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
             <p style={{ marginTop: 12 }}>
               <Link href="/world-cup-2027/fixtures/">Key fixtures &amp; home times →</Link>
             </p>
+            {franchise && (
+              <>
+                <h2 className="section-title" style={{ marginTop: 28 }}>SA20</h2>
+                <ul className="list">
+                  <li>
+                    <strong>Home of {franchise.name}</strong>
+                    <span>{sa20.season}: {sa20.datesLabel}</span>
+                  </li>
+                </ul>
+                <p style={{ marginTop: 12 }}>
+                  <Link href="/sa20/">SA20 2027 travel guide →</Link>
+                </p>
+              </>
+            )}
           </div>
           <div>
             <h2 className="section-title">Getting there</h2>

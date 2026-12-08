@@ -95,11 +95,12 @@ export default function HomePage() {
               <h3>Proteas home Tests</h3>
               <p>Touring South Africa: Test and ODI guides for every home series.</p>
             </div>
-            <div className="card">
-              <div className="meta">League</div>
-              <h3>SA20</h3>
-              <p>South Africa's summer T20 league: every franchise city and ground.</p>
-            </div>
+            <Link className="card" href="/sa20/">
+              <div className="meta">Live now</div>
+              <h3>SA20 2027</h3>
+              <p>17 January – 21 February: all six franchises, their grounds and the Final at Newlands.</p>
+              <div className="more">Plan your SA20 trip →</div>
+            </Link>
             <div className="card">
               <div className="meta">League</div>
               <h3>IPL</h3>

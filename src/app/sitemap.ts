@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/world-cup-2027/fixtures/",
     "/world-cup-2027/tickets/",
     "/grounds/",
+    "/sa20/",
     "/about/",
     ...grounds.map((g) => `/grounds/${g.slug}/`),
   ];
