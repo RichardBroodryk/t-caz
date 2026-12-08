@@ -11,6 +11,7 @@ import SisterBanner from "@/components/SisterBanner";
 import DraftNotice from "@/components/DraftNotice";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/lib/site";
+import { heroStyle, PhotoCredit } from "@/components/HeroPhoto";
 import { franchiseAt, sa20 } from "@/data/sa20";
 import Sa20Fixtures from "@/components/Sa20Fixtures";
 import { englandTour, tourDates, tourTitle } from "@/data/englandTour";
@@ -57,7 +58,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
           address: { "@type": "PostalAddress", addressLocality: g.city, addressRegion: g.region, addressCountry: countryCode[g.country] },
         }}
       />
-      <section className="hero compact">
+      <section className="hero compact" style={heroStyle(g.photo)}>
         <div className="container">
           <div className="breadcrumb">
             {iplTeam ? <Link href="/ipl/">IPL</Link> : <Link href="/world-cup-2027/">World Cup 2027</Link>} › <Link href="/grounds/">Grounds</Link> › {g.city}
@@ -71,6 +72,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
             <span className="pill">{g.region}</span>
             <span className="pill">{g.timeNote ?? "UTC+2 · same time as South Africa"}</span>
           </div>
+          <PhotoCredit photo={g.photo} />
         </div>
       </section>
 
