@@ -60,6 +60,15 @@ export default function WorldCupPage() {
             <Link className="btn btn-gold" href="/world-cup-2027/fixtures/">See all fixtures</Link>
           </div>
 
+          <div className="raz-banner" style={{ marginBottom: 40 }}>
+            <div>
+              <span className="eyebrow">New</span>
+              <h3>Follow your team</h3>
+              <p>Every team&apos;s matches, grounds and travel legs — plus the likely Super 7 route.</p>
+            </div>
+            <Link className="btn btn-gold" href="/world-cup-2027/teams/">Find your team</Link>
+          </div>
+
           <h2 className="section-title">How the tournament works</h2>
           <div className="grid">
             {tournament.format.map((f) => (

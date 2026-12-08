@@ -353,3 +353,4 @@ a.card:hover { transform: translateY(-2px); border-color: var(--gold); }
 .time-table th { background: var(--navy-800); color: var(--white); font-weight: 700; }
 .time-table tr:last-child td { border-bottom: 0; }
 .hero .lead a { color: var(--gold-soft); }
+.fx-teams .leg { display: block; margin-top: 6px; font-size: 0.82rem; color: var(--navy-700); }

@@ -98,12 +98,16 @@ export type Ground = {
   airport: string;
   goodToKnow?: string[];
   photo?: Photo;
+  lat: number;
+  lng: number;
   verified: boolean; // travel details checked against official sources
 };
 
 export const grounds: Ground[] = [
   {
     slug: "wanderers-johannesburg",
+    lat: -26.13,
+    lng: 28.06,
     name: "Wanderers Stadium",
     nickname: "The Bullring",
     city: "Johannesburg",
@@ -151,6 +155,8 @@ export const grounds: Ground[] = [
   },
   {
     slug: "supersport-park-centurion",
+    lat: -25.86,
+    lng: 28.18,
     name: "SuperSport Park",
     city: "Centurion",
     region: "Gauteng",
@@ -190,6 +196,8 @@ export const grounds: Ground[] = [
   },
   {
     slug: "newlands-cape-town",
+    lat: -33.97,
+    lng: 18.47,
     name: "Newlands Cricket Ground",
     city: "Cape Town",
     region: "Western Cape",
@@ -238,6 +246,8 @@ export const grounds: Ground[] = [
   },
   {
     slug: "kingsmead-durban",
+    lat: -29.85,
+    lng: 31.03,
     name: "Kingsmead Cricket Ground",
     city: "Durban",
     region: "KwaZulu-Natal",
@@ -275,6 +285,8 @@ export const grounds: Ground[] = [
   },
   {
     slug: "st-georges-park-gqeberha",
+    lat: -33.96,
+    lng: 25.61,
     name: "St George's Park",
     city: "Gqeberha",
     cityNote: "formerly Port Elizabeth",
@@ -311,6 +323,8 @@ export const grounds: Ground[] = [
   },
   {
     slug: "boland-park-paarl",
+    lat: -33.73,
+    lng: 18.96,
     name: "Boland Park",
     city: "Paarl",
     region: "Western Cape",
@@ -348,6 +362,8 @@ export const grounds: Ground[] = [
   },
   {
     slug: "mangaung-oval-bloemfontein",
+    lat: -29.12,
+    lng: 26.21,
     name: "Mangaung Oval",
     city: "Bloemfontein",
     region: "Free State",
@@ -382,6 +398,8 @@ export const grounds: Ground[] = [
   },
   {
     slug: "buffalo-park-kugompo",
+    lat: -33.0,
+    lng: 27.9,
     name: "Buffalo Park",
     city: "KuGompo City",
     cityNote: "formerly East London",
@@ -416,6 +434,8 @@ export const grounds: Ground[] = [
   },
   {
     slug: "harare-sports-club",
+    lat: -17.81,
+    lng: 31.05,
     name: "Harare Sports Club",
     city: "Harare",
     region: "Mashonaland",
@@ -455,6 +475,8 @@ export const grounds: Ground[] = [
   },
   {
     slug: "queens-sports-club-bulawayo",
+    lat: -20.16,
+    lng: 28.59,
     name: "Queens Sports Club",
     city: "Bulawayo",
     region: "Matabeleland",
@@ -483,6 +505,8 @@ export const grounds: Ground[] = [
   },
   {
     slug: "victoria-falls",
+    lat: -17.93,
+    lng: 25.84,
     name: "Fale Mosi-oa-Tunya International Cricket Stadium",
     city: "Victoria Falls",
     region: "Matabeleland North",
@@ -524,6 +548,8 @@ export const grounds: Ground[] = [
   },
   {
     slug: "namibia-cricket-ground-windhoek",
+    lat: -22.56,
+    lng: 17.08,
     name: "Namibia Cricket Ground",
     city: "Windhoek",
     region: "Khomas",

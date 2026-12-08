@@ -12,6 +12,7 @@ export const menu: MenuSection[] = [
     items: [
       { label: "World Cup 2027 hub", href: "/world-cup-2027/", note: "SA, Zimbabwe & Namibia · 2 Oct – 21 Nov 2027" },
       { label: "All 57 fixtures", href: "/world-cup-2027/fixtures/", note: "Groups, Super 7, semis, Final · home times" },
+      { label: "Follow your team", href: "/world-cup-2027/teams/", note: "Every team's route and travel" },
       { label: "Tickets, visas & money", href: "/world-cup-2027/tickets/", note: "Official tickets only" },
       { label: "Getting between grounds", href: "/world-cup-2027/#travel", note: "Flights and drives" },
     ],
