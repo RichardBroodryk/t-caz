@@ -1,0 +1,55 @@
+// =====================================================
+// BOOKING / AFFILIATE LINKS
+//
+// Every outbound booking link is built here, so that once
+// T-CAZ joins each partner programme, adding the partner ID
+// below turns every link on the site into a paying link.
+//
+// Until an ID is filled in, links still work: they simply
+// open the partner's normal search page for that city.
+// =====================================================
+
+export const affiliateIds = {
+  bookingAid: "", // Booking.com Affiliate Partner Programme "aid"
+  getYourGuidePartnerId: "", // GetYourGuide partner_id
+  skyscannerAssociateId: "", // Skyscanner (via Impact) — add when approved
+};
+
+function withParam(url: string, key: string, value: string) {
+  if (!value) return url;
+  const u = new URL(url);
+  u.searchParams.set(key, value);
+  return u.toString();
+}
+
+export function hotelsLink(place: string) {
+  const url = `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(place)}`;
+  return withParam(url, "aid", affiliateIds.bookingAid);
+}
+
+export function toursLink(place: string) {
+  const url = `https://www.getyourguide.com/s/?q=${encodeURIComponent(place)}`;
+  return withParam(url, "partner_id", affiliateIds.getYourGuidePartnerId);
+}
+
+// Approved Travelpayouts partner links (generated in the Travelpayouts dashboard,
+// marker 611836 — shared with T-RAZ). Each short link carries the affiliate tracking.
+export const partnerLinks = {
+  esimAiralo: "https://airalo.tpx.lu/nADF9GlG",
+  esimSaily: "https://saily.tpx.lu/87sNoMgE",
+  toursKlook: "https://klook.tpx.lu/UconrX41",
+  flightsKiwi: "https://kiwi.tpx.lu/xX2gVTpj",
+  carHireQeeq: "https://qeeq.tpx.lu/4OHzNA0X",
+  transfersWelcomePickups: "https://tpx.lu/9DhrSiyn",
+  transfersKiwitaxi: "https://kiwitaxi.tpx.lu/foEv2sw8",
+  cityPassGoCity: "https://gocity.tpx.lu/RMB4VC7F",
+  toursKKday: "https://kkday.tpx.lu/qxMJkOBC",
+};
+
+export function flightsLink() {
+  return partnerLinks.flightsKiwi;
+}
+
+export function mapsLink(place: string) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
+}

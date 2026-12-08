@@ -1,0 +1,124 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { site } from "@/lib/site";
+import { grounds, tournament, countryFlag, keyFixtures, getGround, formatDate } from "@/data/worldCup2027";
+import SisterBanner from "@/components/SisterBanner";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const headline = ["2027-10-07", "2027-10-10", "2027-11-21"];
+
+export default function HomePage() {
+  return (
+    <>
+      <section className="hero">
+        <div className="container">
+          <h1 className="hero-logo">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/tcaz-logo.webp" alt="T-CAZ — Travel Cricket Adventure Zone" width={520} height={327} />
+          </h1>
+          <p className="tagline">{site.tagline}</p>
+          <p className="lead">
+            Getting to the ground, where to stay, eat, drink and explore — a
+            free travel guide for cricket fans on the road, starting with the
+            2027 World Cup in Southern Africa.
+          </p>
+          <div className="btn-row">
+            <Link className="btn btn-gold" href="/world-cup-2027/">
+              World Cup 2027 guide
+            </Link>
+            <Link className="btn btn-ghost" href="/grounds/">
+              Browse the 12 grounds
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="container">
+          <span className="eyebrow" style={{ color: "var(--navy-700)" }}>
+            {tournament.hosts} · {tournament.datesLabel}
+          </span>
+          <h2 className="section-title">Cricket World Cup 2027: your travel hub</h2>
+          <p className="section-intro">
+            {tournament.teams} teams, {tournament.matches} matches and {tournament.venues} grounds
+            across {tournament.countries} countries — from Windhoek and Victoria Falls to Newlands
+            and the Final at the Wanderers.
+          </p>
+          <div className="grid" style={{ marginBottom: 24 }}>
+            {keyFixtures
+              .filter((f) => headline.includes(f.date))
+              .map((f) => {
+                const g = getGround(f.groundSlug)!;
+                return (
+                  <Link key={f.date} href={`/grounds/${g.slug}/`} className="card">
+                    <div className="meta">{formatDate(f.date)}</div>
+                    <h3>{f.match}</h3>
+                    <p>{g.name}, {g.city}</p>
+                    <div className="more">Ground guide →</div>
+                  </Link>
+                );
+              })}
+          </div>
+          <Link className="btn btn-navy" href="/world-cup-2027/">
+            Open the World Cup 2027 hub
+          </Link>
+        </div>
+      </section>
+
+      <section id="grounds" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <h2 className="section-title">The host cities</h2>
+          <p className="section-intro">
+            Ground access, the best areas to stay, where fans eat and drink, and
+            what to see between matches.
+          </p>
+          <div className="grid">
+            {grounds.map((g) => (
+              <Link key={g.slug} href={`/grounds/${g.slug}/`} className="card">
+                <div className="meta">{countryFlag[g.country]} {g.country}</div>
+                <h3>{g.city}</h3>
+                <p>{g.intro}</p>
+                <div className="more">{g.name} →</div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section style={{ paddingTop: 0 }}>
+        <div className="container">
+          <h2 className="section-title">Coming next</h2>
+          <div className="grid">
+            <div className="card">
+              <div className="meta">International</div>
+              <h3>Proteas home Tests</h3>
+              <p>Touring South Africa: Test and ODI guides for every home series.</p>
+            </div>
+            <div className="card">
+              <div className="meta">League</div>
+              <h3>SA20</h3>
+              <p>South Africa's summer T20 league: every franchise city and ground.</p>
+            </div>
+            <div className="card">
+              <div className="meta">League</div>
+              <h3>IPL</h3>
+              <p>India's big one: ten franchise cities, stadium access and where to stay.</p>
+            </div>
+            <div className="card">
+              <div className="meta">Leagues</div>
+              <h3>The Hundred, Big Bash &amp; CPL</h3>
+              <p>England, Australia and the Caribbean — the leagues fans travel for.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section style={{ paddingTop: 0 }}>
+        <div className="container">
+          <SisterBanner />
+        </div>
+      </section>
+    </>
+  );
+}

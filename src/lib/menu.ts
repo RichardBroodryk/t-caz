@@ -1,0 +1,46 @@
+import { grounds, countryFlag } from "@/data/worldCup2027";
+
+// The main menu. An item without href shows as "Soon" (not a link)
+// until its guide is published.
+export type MenuItem = { label: string; href?: string; note?: string };
+export type MenuSection = { label: string; href?: string; logo?: string; items?: MenuItem[] };
+
+export const menu: MenuSection[] = [
+  {
+    label: "World Cup 2027",
+    logo: "/brand/tcaz-mark.webp",
+    items: [
+      { label: "World Cup 2027 hub", href: "/world-cup-2027/", note: "SA, Zimbabwe & Namibia · 2 Oct – 21 Nov 2027" },
+      { label: "Key fixtures & home times", href: "/world-cup-2027/fixtures/", note: "Opener, India v Pakistan, semis, Final" },
+      { label: "Tickets, visas & money", href: "/world-cup-2027/tickets/", note: "Official tickets only" },
+      { label: "Getting between grounds", href: "/world-cup-2027/#travel", note: "Flights and drives" },
+    ],
+  },
+  {
+    label: "Grounds",
+    logo: "/brand/tcaz-mark.webp",
+    items: [
+      { label: "All 12 World Cup grounds", href: "/grounds/", note: "Overview" },
+      ...grounds.map((g) => ({ label: `${countryFlag[g.country]} ${g.city}`, href: `/grounds/${g.slug}/`, note: g.name })),
+    ],
+  },
+  {
+    label: "International",
+    items: [
+      { label: "Proteas home Tests & ODIs", note: "South Africa's 2027/28 season" },
+      { label: "Touring South Africa", note: "Tests at the Wanderers, Newlands, Kingsmead…" },
+      { label: "Big Test grounds abroad", note: "Lord's, the MCG, Eden Gardens and more" },
+    ],
+  },
+  {
+    label: "Leagues",
+    items: [
+      { label: "SA20", note: "South Africa · December – February" },
+      { label: "IPL", note: "India · March – May" },
+      { label: "The Hundred", note: "England & Wales · summer" },
+      { label: "Big Bash League", note: "Australia · December – January" },
+      { label: "Caribbean Premier League", note: "West Indies · August – September" },
+    ],
+  },
+  { label: "About", href: "/about/" },
+];
