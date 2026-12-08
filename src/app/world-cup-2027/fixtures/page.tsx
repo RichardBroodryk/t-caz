@@ -21,8 +21,8 @@ export default function FixturesPage() {
           <h1>All 57 fixtures &amp; home times</h1>
           <p className="lead">
             Super Series, group stage, Super 7, semi-finals and the Final —
-            with the ground for every match. Start times will be added once
-            confirmed; check the{" "}
+            with the ground for every match. Start times can change (and rain
+            can delay play), so check them on the{" "}
             <a href={officialScheduleUrl} target="_blank" rel="noopener">official ICC schedule</a> before you travel.
           </p>
         </div>

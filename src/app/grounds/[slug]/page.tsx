@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { grounds, getGround, countryFlag, groundSummary } from "@/data/worldCup2027";
+import { countryFlag, groundSummary, fixturesAt } from "@/data/worldCup2027";
+import { allGrounds, getAnyGround } from "@/data/grounds";
+import { iplTeamAt, ipl } from "@/data/ipl";
 import WcFixtures from "@/components/WcFixtures";
 import { mapsLink, partnerLinks } from "@/lib/booking";
 import BookBox from "@/components/BookBox";
@@ -15,27 +17,30 @@ import { englandTour, tourDates, tourTitle } from "@/data/englandTour";
 
 type Params = { slug: string };
 
-const countryCode = { "South Africa": "ZA", Zimbabwe: "ZW", Namibia: "NA" } as const;
+const countryCode = { "South Africa": "ZA", Zimbabwe: "ZW", Namibia: "NA", India: "IN" } as const;
 
 export function generateStaticParams(): Params[] {
-  return grounds.map((g) => ({ slug: g.slug }));
+  return allGrounds.map((g) => ({ slug: g.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { slug } = await params;
-  const g = getGround(slug);
+  const g = getAnyGround(slug);
   if (!g) return {};
+  const what = fixturesAt(g.slug).length ? "the 2027 Cricket World Cup" : g.country === "India" ? "the IPL" : "cricket";
   return {
     alternates: { canonical: `/grounds/${g.slug}/` },
     title: `${g.name}, ${g.city} — cricket fan travel guide`,
-    description: `How to get to ${g.name} in ${g.city} for the 2027 Cricket World Cup, plus where to stay, eat, drink and what to see between matches.`,
+    description: `How to get to ${g.name} in ${g.city} for ${what}, plus where to stay, eat, drink and what to see between matches.`,
   };
 }
 
 export default async function GroundPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
-  const g = getGround(slug);
+  const g = getAnyGround(slug);
   if (!g) notFound();
+  const wc = fixturesAt(g.slug).length > 0;
+  const iplTeam = iplTeamAt(g.slug);
   const place = `${g.city}, ${g.country}`;
   const franchise = franchiseAt(g.slug);
   const engHere = englandTour.filter((m) => m.groundSlug === g.slug);
@@ -55,7 +60,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
       <section className="hero compact">
         <div className="container">
           <div className="breadcrumb">
-            <Link href="/world-cup-2027/">World Cup 2027</Link> › <Link href="/grounds/">Grounds</Link> › {g.city}
+            {iplTeam ? <Link href="/ipl/">IPL</Link> : <Link href="/world-cup-2027/">World Cup 2027</Link>} › <Link href="/grounds/">Grounds</Link> › {g.city}
           </div>
           <h1>{g.name}</h1>
           {g.nickname && <p className="tagline">&ldquo;{g.nickname}&rdquo;</p>}
@@ -64,14 +69,15 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
             <span className="pill">{countryFlag[g.country]} {g.country}</span>
             <span className="pill">{g.city}{g.cityNote ? ` (${g.cityNote})` : ""}</span>
             <span className="pill">{g.region}</span>
-            <span className="pill">UTC+2 · same time as South Africa</span>
+            <span className="pill">{g.timeNote ?? "UTC+2 · same time as South Africa"}</span>
           </div>
         </div>
       </section>
 
       <section>
         <div className="container two-col">
-          <div>
+          {wc ? (
+            <div>
             <h2 className="section-title">At World Cup 2027</h2>
             <ul className="list">
               <li><strong>{groundSummary(g.slug)}</strong></li>
@@ -100,6 +106,23 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
               </>
             )}
           </div>
+          ) : (
+            <div>
+              <h2 className="section-title">{iplTeam ? "IPL" : "Cricket here"}</h2>
+              <ul className="list">
+                {iplTeam && (
+                  <li>
+                    <strong>Home of {iplTeam.name}</strong>
+                    <span>{ipl.seasonLabel}: usually {ipl.usualWindow}. Fixtures are published a few weeks before the season.</span>
+                  </li>
+                )}
+                {g.highlights.map((h) => (
+                  <li key={h}><span>{h}</span></li>
+                ))}
+              </ul>
+              {iplTeam && <p style={{ marginTop: 12 }}><Link href="/ipl/">IPL travel guide →</Link></p>}
+            </div>
+          )}
           <div>
             <h2 className="section-title">Getting there</h2>
             <ul className="list">
@@ -171,12 +194,14 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
         </div>
       </section>
 
-      <section style={{ paddingTop: 0 }}>
-        <div className="container">
-          <h2 className="section-title">World Cup 2027 matches at {g.name}</h2>
-          <WcFixtures groundSlug={g.slug} />
-        </div>
-      </section>
+      {wc && (
+        <section style={{ paddingTop: 0 }}>
+          <div className="container">
+            <h2 className="section-title">World Cup 2027 matches at {g.name}</h2>
+            <WcFixtures groundSlug={g.slug} />
+          </div>
+        </section>
+      )}
 
       {engHere.length > 0 && (
         <section style={{ paddingTop: 0 }}>
@@ -218,7 +243,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
 
       <section style={{ paddingTop: 0 }}>
         <div className="container">
-          <BookBox place={place} label={g.city} />
+          <BookBox place={place} label={g.city} asia={g.country === "India"} note={g.country === "India" ? "Compare prices early: big IPL matches fill hotels fast." : undefined} />
           {!g.verified && <DraftNotice />}
         </div>
       </section>

@@ -1,4 +1,5 @@
 import { grounds, countryFlag } from "@/data/worldCup2027";
+import { iplTeams } from "@/data/ipl";
 
 // The main menu. An item without href shows as "Soon" (not a link)
 // until its guide is published.
@@ -21,7 +22,8 @@ export const menu: MenuSection[] = [
     label: "Grounds",
     logo: "/brand/tcaz-mark.webp",
     items: [
-      { label: "All 12 World Cup grounds", href: "/grounds/", note: "Overview" },
+      { label: "All grounds", href: "/grounds/", note: "World Cup, SA20, Tests & IPL" },
+      { label: "🇮🇳 IPL stadiums", href: "/ipl/#grounds", note: `${iplTeams.length} franchise homes in India` },
       ...grounds.map((g) => ({ label: `${countryFlag[g.country]} ${g.city}`, href: `/grounds/${g.slug}/`, note: g.name })),
     ],
   },
@@ -37,7 +39,7 @@ export const menu: MenuSection[] = [
     label: "Leagues",
     items: [
       { label: "SA20 2027", href: "/sa20/", note: "All 34 matches · Final at Newlands 21 Feb" },
-      { label: "IPL", note: "India · March – May" },
+      { label: "IPL", href: "/ipl/", note: "India · 10 franchise cities and stadiums" },
       { label: "The Hundred", note: "England & Wales · summer" },
       { label: "Big Bash League", note: "Australia · December – January" },
       { label: "Caribbean Premier League", note: "West Indies · August – September" },

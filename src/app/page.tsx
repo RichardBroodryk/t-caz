@@ -98,11 +98,12 @@ export default function HomePage() {
               <p>17 January – 21 February: all six franchises, their grounds and the Final at Newlands.</p>
               <div className="more">Plan your SA20 trip →</div>
             </Link>
-            <div className="card">
-              <div className="meta">League</div>
+            <Link className="card" href="/ipl/">
+              <div className="meta">Live now</div>
               <h3>IPL</h3>
-              <p>India's big one: ten franchise cities, stadium access and where to stay.</p>
-            </div>
+              <p>India&apos;s big one: all ten franchise cities, stadium access, where to stay and what to see.</p>
+              <div className="more">Plan your IPL trip →</div>
+            </Link>
             <div className="card">
               <div className="meta">Leagues</div>
               <h3>The Hundred, Big Bash &amp; CPL</h3>

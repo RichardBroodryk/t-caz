@@ -6,7 +6,8 @@
 // `sources`). The full 57-match schedule was supplied by the
 // site owner from the ICC fixture announcement (Dec 2026).
 // Super 7 teams in brackets are the seeds as they stand now
-// (they depend on group results). Start times: not yet added.
+// (they depend on group results). Start times are left out on
+// purpose: T-CAZ is about travel, and times can change.
 // =====================================================
 
 export type Source = { label: string; url: string };
@@ -71,12 +72,13 @@ export type Photo = {
   modified?: string;
 };
 
-export type Country = "South Africa" | "Zimbabwe" | "Namibia";
+export type Country = "South Africa" | "Zimbabwe" | "Namibia" | "India";
 
 export const countryFlag: Record<Country, string> = {
   "South Africa": "🇿🇦",
   Zimbabwe: "🇿🇼",
   Namibia: "🇳🇦",
+  India: "🇮🇳",
 };
 
 export type Ground = {
@@ -97,6 +99,7 @@ export type Ground = {
   dayTrips: { name: string; why: string }[];
   airport: string;
   goodToKnow?: string[];
+  timeNote?: string; // default: UTC+2
   photo?: Photo;
   lat: number;
   lng: number;

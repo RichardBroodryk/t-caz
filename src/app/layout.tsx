@@ -72,7 +72,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <p>
                 T-CAZ is an independent fan travel guide. It is not affiliated
                 with, or endorsed by, the ICC, Cricket South Africa, Zimbabwe
-                Cricket, Cricket Namibia or any team, league or ground.
+                Cricket, Cricket Namibia, the BCCI, the IPL or any team, league or
+                ground.
               </p>
             </div>
             <div>

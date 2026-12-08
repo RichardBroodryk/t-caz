@@ -2,8 +2,8 @@
 // T-CAZ — ENGLAND IN SOUTH AFRICA 2026/27
 // Dates and venues as listed by ESPNcricinfo and other tour
 // listings (Dec 2026). Check against Cricket South Africa /
-// ECB before relying on them; start times not yet added.
-// T20Is: reported as postponed — not listed.
+// ECB before relying on them. Start times left out on purpose.
+// T20Is: cancelled.
 // =====================================================
 
 export const englandTourSources = [

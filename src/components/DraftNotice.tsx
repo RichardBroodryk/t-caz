@@ -2,7 +2,7 @@
 export default function DraftNotice() {
   return (
     <p className="notice">
-      Draft guide: tournament facts come from ICC announcements; local
+      Draft guide: match facts come from official announcements; local
       travel tips are being checked before launch. Always confirm transport
       and opening times locally.
     </p>

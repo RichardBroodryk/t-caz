@@ -54,9 +54,8 @@ export default function EnglandTourPage() {
           </ul>
           <p className="section-intro" style={{ marginTop: 16 }}>
             South Africa is two hours ahead of the UK in December and January.
-            A T20I series was also planned but has been reported as postponed.
-            Confirm dates and start times with Cricket South Africa or the ECB
-            before you book.
+            The planned T20I series has been cancelled. Confirm dates with
+            Cricket South Africa or the ECB before you book.
           </p>
         </div>
       </section>
