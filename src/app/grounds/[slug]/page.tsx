@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { grounds, getGround, countryFlag } from "@/data/worldCup2027";
+import { grounds, getGround, countryFlag, groundSummary } from "@/data/worldCup2027";
+import WcFixtures from "@/components/WcFixtures";
 import { mapsLink, partnerLinks } from "@/lib/booking";
 import BookBox from "@/components/BookBox";
 import SisterBanner from "@/components/SisterBanner";
@@ -71,6 +72,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
           <div>
             <h2 className="section-title">At World Cup 2027</h2>
             <ul className="list">
+              <li><strong>{groundSummary(g.slug)}</strong></li>
               {g.atWorldCup.map((m) => (
                 <li key={m}><strong>{m}</strong></li>
               ))}
@@ -79,7 +81,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
               ))}
             </ul>
             <p style={{ marginTop: 12 }}>
-              <Link href="/world-cup-2027/fixtures/">Key fixtures &amp; home times →</Link>
+              <Link href="/world-cup-2027/fixtures/">All 57 fixtures &amp; home times →</Link>
             </p>
             {franchise && (
               <>
@@ -164,6 +166,13 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
               </li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section style={{ paddingTop: 0 }}>
+        <div className="container">
+          <h2 className="section-title">World Cup 2027 matches at {g.name}</h2>
+          <WcFixtures groundSlug={g.slug} />
         </div>
       </section>
 

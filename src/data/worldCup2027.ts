@@ -3,13 +3,10 @@
 // South Africa, Zimbabwe and Namibia · 2 Oct – 21 Nov 2027
 //
 // TOURNAMENT FACTS below come from ICC announcements (see
-// `sources`). Only fixtures that the ICC itself has named in
-// its releases are listed in `keyFixtures`; the full 57-match
-// list lives on the official schedule. Add more fixtures only
-// after checking them against the ICC schedule — other sites
-// disagree on the Super 7 and knockout details.
-//
-// Start times are not listed yet: add them once checked.
+// `sources`). The full 57-match schedule was supplied by the
+// site owner from the ICC fixture announcement (Dec 2026).
+// Super 7 teams in brackets are the seeds as they stand now
+// (they depend on group results). Start times: not yet added.
 // =====================================================
 
 export type Source = { label: string; url: string };
@@ -117,7 +114,6 @@ export const grounds: Ground[] = [
     atWorldCup: [
       "India v Pakistan — 10 October 2027",
       "The Final — 21 November 2027",
-      "Other group and Super 7 matches: see the official schedule",
     ],
     highlights: [
       "In Illovo, in Johannesburg's northern suburbs, close to Sandton and Rosebank",
@@ -163,7 +159,6 @@ export const grounds: Ground[] = [
       "Between Johannesburg and Pretoria, with grass banks made for a day in the sun. Hosts the second semi-final — and Pretoria's jacarandas are in purple bloom in October and November.",
     atWorldCup: [
       "Semi-final 2 — 18 November 2027",
-      "Group and Super 7 matches: see the official schedule",
     ],
     highlights: ["Grass banks and a big-match atmosphere", "About 40 minutes from Johannesburg and 20 from Pretoria"],
     gettingThere: [
@@ -249,7 +244,7 @@ export const grounds: Ground[] = [
     country: "South Africa",
     intro:
       "Warm water, curry and cricket a few blocks from the beach. Durban is South Africa's holiday city and home of the bunny chow.",
-    atWorldCup: ["Group and Super 7 matches: see the official schedule"],
+    atWorldCup: [],
     highlights: ["Close to the beachfront and Moses Mabhida Stadium", "Humid coastal weather — sea breezes can help the seamers"],
     gettingThere: [
       "Uber or Bolt from Umhlanga or the beachfront is quick and simple",
@@ -287,7 +282,7 @@ export const grounds: Ground[] = [
     country: "South Africa",
     intro:
       "South Africa's oldest Test ground (the country's first Test was played here in 1889), famous for its brass band. Gqeberha is the gateway to Addo's elephants.",
-    atWorldCup: ["Group and Super 7 matches: see the official schedule"],
+    atWorldCup: [],
     highlights: ["The St George's Park brass band", "Set in a historic park in the city centre"],
     gettingThere: [
       "Uber or Bolt from Summerstrand or the beachfront is about 10 minutes",
@@ -322,7 +317,7 @@ export const grounds: Ground[] = [
     country: "South Africa",
     intro:
       "A small, scenic ground in the Cape Winelands, under Paarl Mountain. Combine the cricket with wine farms, Franschhoek and Stellenbosch.",
-    atWorldCup: ["Group and Super 7 matches: see the official schedule"],
+    atWorldCup: [],
     highlights: ["Intimate ground with mountain views", "About an hour's drive from Cape Town"],
     gettingThere: [
       "Most fans drive or take an Uber from Cape Town (about 50–60 minutes on the N1)",
@@ -359,7 +354,7 @@ export const grounds: Ground[] = [
     country: "South Africa",
     intro:
       "The 'City of Roses' in the heart of the country — easy-going, affordable and a natural stop on a road trip between Johannesburg and the coast.",
-    atWorldCup: ["Group and Super 7 matches: see the official schedule"],
+    atWorldCup: [],
     highlights: ["Next to the Free State Stadium and Loch Logan Waterfront", "Dry, hot days in October and November"],
     gettingThere: [
       "Walkable from Loch Logan Waterfront and nearby hotels",
@@ -394,7 +389,7 @@ export const grounds: Ground[] = [
     country: "South Africa",
     intro:
       "South Africa's only river port city, with a laid-back beachfront and the Wild Coast on its doorstep.",
-    atWorldCup: ["Group and Super 7 matches: see the official schedule"],
+    atWorldCup: [],
     highlights: ["Compact ground with a friendly, local feel", "Close to the beachfront"],
     gettingThere: [
       "A short Uber or Bolt ride from the Quigney beachfront",
@@ -427,7 +422,7 @@ export const grounds: Ground[] = [
     country: "Zimbabwe",
     intro:
       "Zimbabwe's leafy capital and its historic home of cricket, with the members' clubhouse and jacaranda trees around the ground.",
-    atWorldCup: ["Group and Super 7 matches: see the official schedule"],
+    atWorldCup: [],
     highlights: ["Next to the city centre and the Avenues", "October is the hottest month — bring a hat"],
     gettingThere: [
       "A short taxi ride from most hotels in the northern suburbs",
@@ -466,7 +461,7 @@ export const grounds: Ground[] = [
     country: "Zimbabwe",
     intro:
       "Zimbabwe's second city, with wide colonial-era streets and two UNESCO World Heritage Sites close by.",
-    atWorldCup: ["Group and Super 7 matches: see the official schedule"],
+    atWorldCup: [],
     highlights: ["Close to the city centre", "A historic Test venue"],
     gettingThere: ["A short taxi ride from city-centre and suburban hotels — ask your hotel to arrange one"],
     stayAreas: [
@@ -495,7 +490,7 @@ export const grounds: Ground[] = [
     intro:
       "A brand-new ground a short trip from one of the natural wonders of the world. Victoria Falls is the bucket-list stop of this World Cup.",
     atWorldCup: [
-      "Zimbabwe v India — the last match of the group stage (date on the official schedule)",
+      "Zimbabwe v India — 24 October 2027, the last match of the group stage",
       "First World Cup cricket ever played at Victoria Falls",
     ],
     highlights: ["Newly built for the World Cup", "October and November are very hot — often over 35°C"],
@@ -574,33 +569,116 @@ export function getGround(slug: string) {
   return grounds.find((g) => g.slug === slug);
 }
 
-export type KeyFixture = {
-  date: string; // ISO date
-  match: string;
+export type Stage = "Super Series" | "Group stage" | "Super 7" | "Semi-final" | "Final";
+
+export type Fixture = {
+  stage: Stage;
+  date: string; // ISO date (all grounds are UTC+2)
+  home: string; // team, seed like "A2 (Australia)", or match name
+  away?: string;
   groundSlug: string;
-  note?: string;
 };
 
-// Only fixtures the ICC has named in its own releases.
-export const keyFixtures: KeyFixture[] = [
-  { date: "2027-10-02", match: "Super Series match 1", groundSlug: "namibia-cricket-ground-windhoek", note: "Tournament opener" },
-  { date: "2027-10-04", match: "Super Series match 2", groundSlug: "namibia-cricket-ground-windhoek" },
-  { date: "2027-10-06", match: "Super Series match 3", groundSlug: "namibia-cricket-ground-windhoek" },
-  { date: "2027-10-07", match: "Australia v India", groundSlug: "newlands-cape-town", note: "First group-stage match" },
-  { date: "2027-10-09", match: "South Africa v New Zealand", groundSlug: "newlands-cape-town", note: "Proteas' first match" },
-  { date: "2027-10-10", match: "India v Pakistan", groundSlug: "wanderers-johannesburg" },
-  { date: "2027-10-13", match: "England v Sri Lanka", groundSlug: "namibia-cricket-ground-windhoek" },
-  { date: "2027-11-17", match: "Semi-final 1", groundSlug: "newlands-cape-town" },
-  { date: "2027-11-18", match: "Semi-final 2", groundSlug: "supersport-park-centurion" },
-  { date: "2027-11-21", match: "The Final", groundSlug: "wanderers-johannesburg" },
+export const groups: { name: string; teams: string[] }[] = [
+  { name: "Group A", teams: ["India", "Australia", "Pakistan", "Afghanistan", "Zimbabwe", "Qualifier A"] },
+  { name: "Group B", teams: ["South Africa", "New Zealand", "England", "Sri Lanka", "Bangladesh", "Qualifier B"] },
 ];
+
+export const stages: Stage[] = ["Super Series", "Group stage", "Super 7", "Semi-final", "Final"];
+
+// All 57 matches. QF1–QF3 = the three Super Series teams; Qualifier A/B =
+// the teams that come through into each group. Super 7: seed (current team).
+export const fixtures: Fixture[] = [
+  { stage: "Super Series", date: "2027-10-02", home: "QF1", away: "QF3", groundSlug: "namibia-cricket-ground-windhoek" },
+  { stage: "Super Series", date: "2027-10-04", home: "QF1", away: "QF2", groundSlug: "namibia-cricket-ground-windhoek" },
+  { stage: "Super Series", date: "2027-10-06", home: "QF2", away: "QF3", groundSlug: "namibia-cricket-ground-windhoek" },
+  { stage: "Group stage", date: "2027-10-07", home: "India", away: "Australia", groundSlug: "newlands-cape-town" },
+  { stage: "Group stage", date: "2027-10-08", home: "Pakistan", away: "Afghanistan", groundSlug: "supersport-park-centurion" },
+  { stage: "Group stage", date: "2027-10-08", home: "England", away: "Bangladesh", groundSlug: "namibia-cricket-ground-windhoek" },
+  { stage: "Group stage", date: "2027-10-09", home: "Zimbabwe", away: "Qualifier A", groundSlug: "queens-sports-club-bulawayo" },
+  { stage: "Group stage", date: "2027-10-09", home: "South Africa", away: "New Zealand", groundSlug: "newlands-cape-town" },
+  { stage: "Group stage", date: "2027-10-10", home: "India", away: "Pakistan", groundSlug: "wanderers-johannesburg" },
+  { stage: "Group stage", date: "2027-10-10", home: "Sri Lanka", away: "Qualifier B", groundSlug: "namibia-cricket-ground-windhoek" },
+  { stage: "Group stage", date: "2027-10-11", home: "Zimbabwe", away: "Afghanistan", groundSlug: "queens-sports-club-bulawayo" },
+  { stage: "Group stage", date: "2027-10-12", home: "Australia", away: "Qualifier A", groundSlug: "boland-park-paarl" },
+  { stage: "Group stage", date: "2027-10-12", home: "New Zealand", away: "Bangladesh", groundSlug: "buffalo-park-kugompo" },
+  { stage: "Group stage", date: "2027-10-13", home: "England", away: "Sri Lanka", groundSlug: "namibia-cricket-ground-windhoek" },
+  { stage: "Group stage", date: "2027-10-13", home: "South Africa", away: "Qualifier B", groundSlug: "boland-park-paarl" },
+  { stage: "Group stage", date: "2027-10-14", home: "India", away: "Afghanistan", groundSlug: "supersport-park-centurion" },
+  { stage: "Group stage", date: "2027-10-15", home: "Pakistan", away: "Qualifier A", groundSlug: "mangaung-oval-bloemfontein" },
+  { stage: "Group stage", date: "2027-10-15", home: "Zimbabwe", away: "Australia", groundSlug: "harare-sports-club" },
+  { stage: "Group stage", date: "2027-10-16", home: "Sri Lanka", away: "Bangladesh", groundSlug: "kingsmead-durban" },
+  { stage: "Group stage", date: "2027-10-16", home: "South Africa", away: "England", groundSlug: "st-georges-park-gqeberha" },
+  { stage: "Group stage", date: "2027-10-17", home: "India", away: "Qualifier A", groundSlug: "mangaung-oval-bloemfontein" },
+  { stage: "Group stage", date: "2027-10-17", home: "New Zealand", away: "Qualifier B", groundSlug: "harare-sports-club" },
+  { stage: "Group stage", date: "2027-10-18", home: "Australia", away: "Afghanistan", groundSlug: "buffalo-park-kugompo" },
+  { stage: "Group stage", date: "2027-10-19", home: "Zimbabwe", away: "Pakistan", groundSlug: "harare-sports-club" },
+  { stage: "Group stage", date: "2027-10-19", home: "South Africa", away: "Bangladesh", groundSlug: "kingsmead-durban" },
+  { stage: "Group stage", date: "2027-10-20", home: "New Zealand", away: "Sri Lanka", groundSlug: "wanderers-johannesburg" },
+  { stage: "Group stage", date: "2027-10-20", home: "England", away: "Qualifier B", groundSlug: "harare-sports-club" },
+  { stage: "Group stage", date: "2027-10-21", home: "Afghanistan", away: "Qualifier A", groundSlug: "buffalo-park-kugompo" },
+  { stage: "Group stage", date: "2027-10-22", home: "Australia", away: "Pakistan", groundSlug: "boland-park-paarl" },
+  { stage: "Group stage", date: "2027-10-22", home: "South Africa", away: "Sri Lanka", groundSlug: "wanderers-johannesburg" },
+  { stage: "Group stage", date: "2027-10-23", home: "England", away: "New Zealand", groundSlug: "st-georges-park-gqeberha" },
+  { stage: "Group stage", date: "2027-10-23", home: "Bangladesh", away: "Qualifier B", groundSlug: "supersport-park-centurion" },
+  { stage: "Group stage", date: "2027-10-24", home: "Zimbabwe", away: "India", groundSlug: "victoria-falls" },
+  { stage: "Super 7", date: "2027-10-25", home: "A2 (Australia)", away: "B3 (Sri Lanka)", groundSlug: "wanderers-johannesburg" },
+  { stage: "Super 7", date: "2027-10-26", home: "B1 (New Zealand)", away: "A3 (Pakistan)", groundSlug: "st-georges-park-gqeberha" },
+  { stage: "Super 7", date: "2027-10-27", home: "B2 (South Africa)", away: "AB4 (England)", groundSlug: "supersport-park-centurion" },
+  { stage: "Super 7", date: "2027-10-28", home: "A1 (India)", away: "A2 (Australia)", groundSlug: "victoria-falls" },
+  { stage: "Super 7", date: "2027-10-29", home: "B1 (New Zealand)", away: "B3 (Sri Lanka)", groundSlug: "buffalo-park-kugompo" },
+  { stage: "Super 7", date: "2027-10-30", home: "A3 (Pakistan)", away: "AB4 (England)", groundSlug: "victoria-falls" },
+  { stage: "Super 7", date: "2027-10-31", home: "B2 (South Africa)", away: "A1 (India)", groundSlug: "wanderers-johannesburg" },
+  { stage: "Super 7", date: "2027-11-01", home: "A2 (Australia)", away: "B1 (New Zealand)", groundSlug: "victoria-falls" },
+  { stage: "Super 7", date: "2027-11-02", home: "B3 (Sri Lanka)", away: "AB4 (England)", groundSlug: "newlands-cape-town" },
+  { stage: "Super 7", date: "2027-11-03", home: "B2 (South Africa)", away: "A3 (Pakistan)", groundSlug: "kingsmead-durban" },
+  { stage: "Super 7", date: "2027-11-04", home: "A1 (India)", away: "B1 (New Zealand)", groundSlug: "boland-park-paarl" },
+  { stage: "Super 7", date: "2027-11-05", home: "A2 (Australia)", away: "AB4 (England)", groundSlug: "kingsmead-durban" },
+  { stage: "Super 7", date: "2027-11-06", home: "B2 (South Africa)", away: "B3 (Sri Lanka)", groundSlug: "mangaung-oval-bloemfontein" },
+  { stage: "Super 7", date: "2027-11-07", home: "A1 (India)", away: "A3 (Pakistan)", groundSlug: "newlands-cape-town" },
+  { stage: "Super 7", date: "2027-11-08", home: "B1 (New Zealand)", away: "AB4 (England)", groundSlug: "kingsmead-durban" },
+  { stage: "Super 7", date: "2027-11-09", home: "B2 (South Africa)", away: "A2 (Australia)", groundSlug: "st-georges-park-gqeberha" },
+  { stage: "Super 7", date: "2027-11-10", home: "A3 (Pakistan)", away: "B3 (Sri Lanka)", groundSlug: "mangaung-oval-bloemfontein" },
+  { stage: "Super 7", date: "2027-11-11", home: "A1 (India)", away: "AB4 (England)", groundSlug: "st-georges-park-gqeberha" },
+  { stage: "Super 7", date: "2027-11-12", home: "B2 (South Africa)", away: "B1 (New Zealand)", groundSlug: "newlands-cape-town" },
+  { stage: "Super 7", date: "2027-11-13", home: "A2 (Australia)", away: "A3 (Pakistan)", groundSlug: "mangaung-oval-bloemfontein" },
+  { stage: "Super 7", date: "2027-11-14", home: "A1 (India)", away: "B3 (Sri Lanka)", groundSlug: "kingsmead-durban" },
+  { stage: "Semi-final", date: "2027-11-17", home: "Semi-final 1", groundSlug: "newlands-cape-town" },
+  { stage: "Semi-final", date: "2027-11-18", home: "Semi-final 2", groundSlug: "supersport-park-centurion" },
+  { stage: "Final", date: "2027-11-21", home: "The Final", groundSlug: "wanderers-johannesburg" },
+];
+
+export function fixtureTitle(f: Fixture) {
+  return f.away ? `${f.home} v ${f.away}` : f.home;
+}
+
+export function fixturesAt(groundSlug: string) {
+  return fixtures.filter((f) => f.groundSlug === groundSlug);
+}
+
+export function groundSummary(groundSlug: string) {
+  const fx = fixturesAt(groundSlug);
+  const n = (st: Stage) => fx.filter((f) => f.stage === st).length;
+  const bits = stages
+    .filter((st) => n(st) > 0)
+    .map((st) => {
+      if (st === "Final") return "the Final";
+      if (st === "Semi-final") return "a semi-final";
+      return `${n(st)} ${st === "Group stage" ? "group" : st}`;
+    });
+  return `${fx.length} match${fx.length === 1 ? "" : "es"}: ${bits.join(", ")}`;
+}
+
+// Headline fixtures for the home page.
+export const headlineFixtures = fixtures.filter(
+  (f) => ["India v Australia", "India v Pakistan"].includes(fixtureTitle(f)) || f.stage === "Final"
+);
 
 export function formatDate(iso: string) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", {
     weekday: "short",
     day: "numeric",
-    month: "long",
-    year: "numeric",
+    month: "short",
     timeZone: "UTC",
   });
 }

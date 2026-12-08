@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { grounds, tournament, sources, countryFlag, type Country } from "@/data/worldCup2027";
+import { grounds, tournament, sources, countryFlag, groundSummary, type Country } from "@/data/worldCup2027";
 import SisterBanner from "@/components/SisterBanner";
 import TravelEssentials from "@/components/TravelEssentials";
 
@@ -54,10 +54,10 @@ export default function WorldCupPage() {
           <div className="raz-banner" style={{ marginBottom: 40 }}>
             <div>
               <span className="eyebrow">Plan around the big days</span>
-              <h3>Key fixtures &amp; home times</h3>
-              <p>The opener, India v Pakistan, the semis and the Final — with kick-off differences for India, the UK, Australia and more.</p>
+              <h3>All 57 fixtures &amp; home times</h3>
+              <p>Every match from the Super Series to the Final, with the ground for each and time differences for India, the UK, Australia and more.</p>
             </div>
-            <Link className="btn btn-gold" href="/world-cup-2027/fixtures/">See key fixtures</Link>
+            <Link className="btn btn-gold" href="/world-cup-2027/fixtures/">See all fixtures</Link>
           </div>
 
           <h2 className="section-title">How the tournament works</h2>
@@ -85,7 +85,7 @@ export default function WorldCupPage() {
                   <Link key={g.slug} href={`/grounds/${g.slug}/`} className="card">
                     <div className="meta">{g.city}{g.cityNote ? ` (${g.cityNote})` : ""}</div>
                     <h3>{g.name}</h3>
-                    <p>{g.atWorldCup[0]}</p>
+                    <p>{groundSummary(g.slug)}</p>
                     <div className="more">Ground &amp; city guide →</div>
                   </Link>
                 ))}

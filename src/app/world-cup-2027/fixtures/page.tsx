@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  keyFixtures,
-  getGround,
-  formatDate,
-  fanTimeZones,
-  timeIn,
-  officialScheduleUrl,
-} from "@/data/worldCup2027";
+import { fanTimeZones, timeIn, groups, officialScheduleUrl } from "@/data/worldCup2027";
+import WcFixtures from "@/components/WcFixtures";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/world-cup-2027/fixtures/" },
-  title: "Cricket World Cup 2027 key fixtures, grounds & home times",
+  title: "Cricket World Cup 2027 fixtures — all 57 matches, grounds & home times",
   description:
-    "The big dates of the 2027 Cricket World Cup — Super Series, Australia v India, South Africa v New Zealand, India v Pakistan, semi-finals and Final — with grounds and time differences for travelling fans.",
+    "All 57 matches of the 2027 Cricket World Cup in South Africa, Zimbabwe and Namibia: Super Series, groups, Super 7, semi-finals and Final, with grounds and time differences for travelling fans.",
 };
 
 export default function FixturesPage() {
@@ -22,36 +16,33 @@ export default function FixturesPage() {
       <section className="hero compact">
         <div className="container">
           <div className="breadcrumb">
-            <Link href="/world-cup-2027/">World Cup 2027</Link> › Key fixtures
+            <Link href="/world-cup-2027/">World Cup 2027</Link> › Fixtures
           </div>
-          <h1>Key fixtures &amp; home times</h1>
+          <h1>All 57 fixtures &amp; home times</h1>
           <p className="lead">
-            The matches the ICC has announced by name, with the ground for each.
-            For all 57 matches and start times, use the{" "}
-            <a href={officialScheduleUrl} target="_blank" rel="noopener">official ICC schedule</a>.
+            Super Series, group stage, Super 7, semi-finals and the Final —
+            with the ground for every match. Start times will be added once
+            confirmed; check the{" "}
+            <a href={officialScheduleUrl} target="_blank" rel="noopener">official ICC schedule</a> before you travel.
           </p>
         </div>
       </section>
 
       <section>
         <div className="container">
-          <ul className="fixture-list">
-            {keyFixtures.map((f) => {
-              const g = getGround(f.groundSlug)!;
-              return (
-                <li key={f.date + f.match}>
-                  <div className="fx-date">{formatDate(f.date)}</div>
-                  <div className="fx-teams">
-                    <strong>{f.match}</strong>
-                    <span>
-                      <Link href={`/grounds/${g.slug}/`}>{g.name}, {g.city}</Link>
-                    </span>
-                  </div>
-                  <div className="fx-time">{f.note && <span>{f.note}</span>}</div>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="grid" style={{ marginBottom: 32 }}>
+            {groups.map((g) => (
+              <div key={g.name} className="card">
+                <h3>{g.name}</h3>
+                <p>{g.teams.join(" · ")}</p>
+              </div>
+            ))}
+            <div className="card">
+              <h3>How teams move on</h3>
+              <p>Top three in each group plus the best fourth-placed team go to the Super 7. Super 7 teams in brackets are the current seeds.</p>
+            </div>
+          </div>
+          <WcFixtures />
         </div>
       </section>
 

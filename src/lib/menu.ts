@@ -11,7 +11,7 @@ export const menu: MenuSection[] = [
     logo: "/brand/tcaz-mark.webp",
     items: [
       { label: "World Cup 2027 hub", href: "/world-cup-2027/", note: "SA, Zimbabwe & Namibia · 2 Oct – 21 Nov 2027" },
-      { label: "Key fixtures & home times", href: "/world-cup-2027/fixtures/", note: "Opener, India v Pakistan, semis, Final" },
+      { label: "All 57 fixtures", href: "/world-cup-2027/fixtures/", note: "Groups, Super 7, semis, Final · home times" },
       { label: "Tickets, visas & money", href: "/world-cup-2027/tickets/", note: "Official tickets only" },
       { label: "Getting between grounds", href: "/world-cup-2027/#travel", note: "Flights and drives" },
     ],

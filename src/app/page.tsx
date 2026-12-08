@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { grounds, tournament, countryFlag, keyFixtures, getGround, formatDate } from "@/data/worldCup2027";
+import { grounds, tournament, countryFlag, headlineFixtures, fixtureTitle, getGround, formatDate } from "@/data/worldCup2027";
 import SisterBanner from "@/components/SisterBanner";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
-
-const headline = ["2027-10-07", "2027-10-10", "2027-11-21"];
 
 export default function HomePage() {
   return (
@@ -46,14 +44,12 @@ export default function HomePage() {
             and the Final at the Wanderers.
           </p>
           <div className="grid" style={{ marginBottom: 24 }}>
-            {keyFixtures
-              .filter((f) => headline.includes(f.date))
-              .map((f) => {
+            {headlineFixtures.map((f) => {
                 const g = getGround(f.groundSlug)!;
                 return (
                   <Link key={f.date} href={`/grounds/${g.slug}/`} className="card">
                     <div className="meta">{formatDate(f.date)}</div>
-                    <h3>{f.match}</h3>
+                    <h3>{fixtureTitle(f)}</h3>
                     <p>{g.name}, {g.city}</p>
                     <div className="more">Ground guide →</div>
                   </Link>
