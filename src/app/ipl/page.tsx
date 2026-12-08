@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ipl, iplTeams, iplGrounds } from "@/data/ipl";
-import TravelEssentials from "@/components/TravelEssentials";
+import BookBox from "@/components/BookBox";
 import SisterBanner from "@/components/SisterBanner";
 
 export const metadata: Metadata = {
@@ -81,7 +81,7 @@ export default function IplPage() {
 
       <section style={{ paddingTop: 0 }}>
         <div className="container">
-          <TravelEssentials />
+          <BookBox place="India" label="India" asia note="Compare prices early: big IPL matches fill hotels fast." />
         </div>
       </section>
       <section style={{ paddingTop: 0 }}>

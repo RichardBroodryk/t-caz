@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/grounds/",
     "/sa20/",
     "/ipl/",
+    "/the-hundred/",
+    "/big-bash/",
     "/england-tour-2026-27/",
     "/about/",
     ...allGrounds.map((g) => `/grounds/${g.slug}/`),

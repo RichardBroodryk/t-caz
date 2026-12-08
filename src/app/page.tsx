@@ -104,11 +104,18 @@ export default function HomePage() {
               <p>India&apos;s big one: all ten franchise cities, stadium access, where to stay and what to see.</p>
               <div className="more">Plan your IPL trip →</div>
             </Link>
-            <div className="card">
-              <div className="meta">Leagues</div>
-              <h3>The Hundred, Big Bash &amp; CPL</h3>
-              <p>England, Australia and the Caribbean — the leagues fans travel for.</p>
-            </div>
+            <Link className="card" href="/big-bash/">
+              <div className="meta">On now · to 26 Jan</div>
+              <h3>Big Bash League</h3>
+              <p>Australia&apos;s summer T20: the SCG, MCG, Adelaide Oval and Optus Stadium.</p>
+              <div className="more">Plan a BBL trip →</div>
+            </Link>
+            <Link className="card" href="/the-hundred/">
+              <div className="meta">3–29 Aug 2027</div>
+              <h3>The Hundred</h3>
+              <p>Lord&apos;s, The Oval, Old Trafford and five more grounds across England and Wales.</p>
+              <div className="more">Plan a Hundred trip →</div>
+            </Link>
           </div>
         </div>
       </section>
