@@ -5,6 +5,7 @@ import type { Photo } from "@/data/worldCup2027";
 const ccBy4 = { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" };
 const ccBy2 = { name: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/" };
 const ccBy3 = { name: "CC BY 3.0", url: "https://creativecommons.org/licenses/by/3.0/" };
+const cc0 = { name: "CC0 (public domain)", url: "https://creativecommons.org/publicdomain/zero/1.0/" };
 const ccBySa4 = { name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" };
 
 export const groundPhotos: Record<string, Photo> = {
@@ -41,4 +42,7 @@ export const groundPhotos: Record<string, Photo> = {
   "namibia-cricket-ground-windhoek": { src: "/photos/namibia-cricket-ground-windhoek.webp", alt: "Christ Church (Christuskirche), Windhoek", credit: "Photo: Diego Delso / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Iglesia_de_Cristo,_Windhoek,_Namibia,_2018-08-04,_DD_02.jpg", license: ccBySa4 },
   "queens-sports-club-bulawayo": { src: "/photos/queens-sports-club-bulawayo.webp", alt: "Bulawayo City Hall and its gardens", credit: "Photo: Scott.wheeler / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Bulawayo_City_Hall.jpg", license: ccBy3 },
   "victoria-falls": { src: "/photos/victoria-falls.webp", alt: "Victoria Falls from the Zimbabwe side", credit: "Photo: Bernard Gagnon / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Victoria_Falls,_Zimbabwe_01.jpg", license: ccBySa4 },
+  "sawai-mansingh-jaipur": { src: "/photos/sawai-mansingh-jaipur.webp", alt: "Sawai Mansingh Stadium under lights", credit: "Photo: Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Sawai-Mansingh-Stadium-Jaipur.jpg", license: cc0 },
+  "ekana-lucknow": { src: "/photos/ekana-lucknow.webp", alt: "Inside the Ekana Cricket Stadium, Lucknow", credit: "Photo: Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Ekana_Cricket_Stadium,_Lucknow.jpg", license: ccBySa4 },
+  "mullanpur-chandigarh": { src: "/photos/mullanpur-chandigarh.webp", alt: "Aerial view of the Maharaja Yadavindra Singh Stadium, Mullanpur", credit: "Photo: Drtyuo / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Maharaja_Yadavindra_Singh_International_Cricket_Stadium.png", license: ccBySa4, modified: "resized" },
 };
