@@ -28,11 +28,25 @@ export const menu: MenuSection[] = [
     ],
   },
   {
-    label: "International",
+    label: "Men's",
     items: [
-      { label: "England in South Africa", href: "/england-tour-2026-27/", note: "3 Tests & 3 ODIs · 17 Dec – 15 Jan" },
-      { label: "Proteas home Tests & ODIs", note: "More South Africa home series" },
-      { label: "Big Test grounds abroad", note: "Lord's, the MCG, Eden Gardens and more" },
+      { label: "All men's series", href: "/internationals/men/", note: "Dec 2026 – Mar 2027 · Tests, ODIs, T20Is" },
+      { label: "🇿🇦 England in South Africa", href: "/england-tour-2026-27/", note: "3 Tests & 3 ODIs · 17 Dec – 15 Jan" },
+      { label: "🇦🇺 New Zealand in Australia", href: "/internationals/men/#new-zealand-in-australia", note: "4 Tests · Perth, Adelaide, MCG, SCG" },
+      { label: "🇮🇳 Australia in India", href: "/internationals/men/#australia-in-india", note: "5 Tests · 21 Jan – 3 Mar" },
+      { label: "🇮🇳 Sri Lanka & Zimbabwe in India", href: "/internationals/men/#sri-lanka-in-india", note: "ODIs & T20Is · Dec – Jan" },
+      { label: "🇳🇿 Sri Lanka in New Zealand", href: "/internationals/men/#sri-lanka-in-new-zealand", note: "ODIs, T20Is & Tests · Jan – Feb" },
+    ],
+  },
+  {
+    label: "Women's",
+    items: [
+      { label: "All women's series", href: "/internationals/women/", note: "Dec 2026 – Apr 2027 · Tests, ODIs, T20Is" },
+      { label: "🇿🇦 India women in South Africa", href: "/internationals/women/#india-women-in-south-africa", note: "Test, 3 ODIs, 3 T20Is · 9–30 Dec" },
+      { label: "🇿🇦 Australia women in South Africa", href: "/internationals/women/#australia-women-in-south-africa", note: "T20Is, ODIs & a Test · 24 Mar – 18 Apr" },
+      { label: "🇱🇰 Australia & England women in Sri Lanka", href: "/internationals/women/#australia-women-in-sri-lanka", note: "Dec, Feb & Mar" },
+      { label: "🇳🇿 Bangladesh women in New Zealand", href: "/internationals/women/#bangladesh-women-in-new-zealand", note: "T20Is & ODIs · 10–23 Dec" },
+      { label: "🌴 Pakistan women in the West Indies", href: "/internationals/women/#pakistan-women-in-west-indies", note: "Dominica · 8–20 Dec" },
     ],
   },
   {

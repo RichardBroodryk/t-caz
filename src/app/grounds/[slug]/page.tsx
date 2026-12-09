@@ -15,6 +15,7 @@ import { heroStyle, PhotoCredit } from "@/components/HeroPhoto";
 import { franchiseAt, sa20 } from "@/data/sa20";
 import Sa20Fixtures from "@/components/Sa20Fixtures";
 import { englandTour, tourDates, tourTitle } from "@/data/englandTour";
+import { intlMatchesAt, matchDates } from "@/data/internationals";
 
 type Params = { slug: string };
 
@@ -45,6 +46,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
   const place = `${g.city}, ${g.country}`;
   const franchise = franchiseAt(g.slug);
   const engHere = englandTour.filter((m) => m.groundSlug === g.slug);
+  const intlHere = intlMatchesAt(g.slug);
 
   return (
     <>
@@ -215,6 +217,27 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
               ))}
             </ul>
             <p style={{ marginTop: 12 }}><Link href="/england-tour-2026-27/">England tour guide →</Link></p>
+          </div>
+        </section>
+      )}
+
+      {intlHere.length > 0 && (
+        <section style={{ paddingTop: 0 }}>
+          <div className="container">
+            <h2 className="section-title">Other internationals at {g.name}</h2>
+            <ul className="list">
+              {intlHere.map(({ series: s, match: m }) => (
+                <li key={`${s.slug}-${m.label}`}>
+                  <strong>{s.flag} {s.title} · {m.label}</strong>
+                  <span>
+                    {matchDates(m)} ·{" "}
+                    <Link href={`/internationals/${s.gender}/#${s.slug}`}>
+                      {s.gender === "women" ? "Women's" : "Men's"} series guide →
+                    </Link>
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

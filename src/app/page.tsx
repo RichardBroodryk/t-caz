@@ -92,6 +92,18 @@ export default function HomePage() {
               <p>Three Tests (incl. Boxing Day and New Year) and three ODIs: dates, grounds and travel.</p>
               <div className="more">Plan the tour →</div>
             </Link>
+            <Link className="card" href="/internationals/women/">
+              <div className="meta">On now · India women in SA</div>
+              <h3>Women&apos;s internationals</h3>
+              <p>India women&apos;s Test, ODIs and T20Is in South Africa this December, Australia women from March — plus every women&apos;s series abroad.</p>
+              <div className="more">See the women&apos;s series →</div>
+            </Link>
+            <Link className="card" href="/internationals/men/">
+              <div className="meta">Dec 2026 – Mar 2027</div>
+              <h3>Men&apos;s internationals</h3>
+              <p>Tests, ODIs and T20Is: New Zealand in Australia, Australia in India, Sri Lanka in India and New Zealand.</p>
+              <div className="more">See the men&apos;s series →</div>
+            </Link>
             <Link className="card" href="/sa20/">
               <div className="meta">Live now</div>
               <h3>SA20 2027</h3>
