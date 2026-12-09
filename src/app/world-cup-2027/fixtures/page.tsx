@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TeamName } from "@/components/TeamBadge";
 import Link from "next/link";
 import { fanTimeZones, timeIn, groups, officialScheduleUrl } from "@/data/worldCup2027";
 import WcFixtures from "@/components/WcFixtures";
@@ -34,7 +35,7 @@ export default function FixturesPage() {
             {groups.map((g) => (
               <div key={g.name} className="card">
                 <h3>{g.name}</h3>
-                <p>{g.teams.join(" · ")}</p>
+                <div className="team-chips">{g.teams.map((t) => <TeamName key={t} name={t} nickname={false} />)}</div>
               </div>
             ))}
             <div className="card">

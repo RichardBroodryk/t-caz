@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Matchup } from "@/components/TeamBadge";
 import { site } from "@/lib/site";
-import { grounds, tournament, countryFlag, headlineFixtures, fixtureTitle, getGround, formatDate } from "@/data/worldCup2027";
+import { grounds, tournament, countryFlag, headlineFixtures, getGround, formatDate } from "@/data/worldCup2027";
 import SisterBanner from "@/components/SisterBanner";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -49,7 +50,7 @@ export default function HomePage() {
                 return (
                   <Link key={f.date} href={`/grounds/${g.slug}/`} className="card">
                     <div className="meta">{formatDate(f.date)}</div>
-                    <h3>{fixtureTitle(f)}</h3>
+                    <h3><Matchup home={f.home} away={f.away} /></h3>
                     <p>{g.name}, {g.city}</p>
                     <div className="more">Ground guide →</div>
                   </Link>

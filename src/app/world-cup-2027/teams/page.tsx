@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TeamName } from "@/components/TeamBadge";
 import { teams, groupMatches, super7Matches } from "@/data/teams2027";
 import { getGround } from "@/data/worldCup2027";
 
@@ -40,7 +41,7 @@ export default function TeamsPage() {
                     return (
                       <Link key={t.slug} href={`/world-cup-2027/teams/${t.slug}/`} className="card">
                         <div className="meta">{t.flag} {t.group}{t.seed ? ` · seed ${t.seed}` : ""}</div>
-                        <h3>{t.name}</h3>
+                        <h3><TeamName name={t.name} /></h3>
                         <p>{cities.join(" · ")}</p>
                         <div className="more">See the route →</div>
                       </Link>

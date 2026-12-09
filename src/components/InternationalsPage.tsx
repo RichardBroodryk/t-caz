@@ -10,9 +10,11 @@ import {
   seriesEnd,
   seriesFor,
   seriesStart,
+  seriesTeams,
   venueNote,
 } from "@/data/internationals";
 import SeriesStatus from "@/components/SeriesStatus";
+import { Matchup } from "@/components/TeamBadge";
 import BookBox from "@/components/BookBox";
 import SisterBanner from "@/components/SisterBanner";
 
@@ -66,6 +68,7 @@ export default function InternationalsPage({ gender }: { gender: Gender }) {
                   {seriesDates(s)}
                 </div>
                 <h3>{s.flag} {s.title}</h3>
+                <p><Matchup home={seriesTeams(s)[1]} away={seriesTeams(s)[0]} women={gender === "women"} /></p>
                 <p>{s.summary}</p>
                 <div className="more">Dates &amp; grounds →</div>
               </a>
@@ -81,6 +84,7 @@ export default function InternationalsPage({ gender }: { gender: Gender }) {
               <h2 className="section-title">{s.flag} {s.title}</h2>
               <SeriesStatus start={seriesStart(s)} end={seriesEnd(s)} />
             </div>
+            <p style={{ margin: "4px 0 10px" }}><Matchup home={seriesTeams(s)[1]} away={seriesTeams(s)[0]} women={gender === "women"} /></p>
             <p className="series-meta">{s.summary} · {seriesDates(s)}</p>
             {s.intro && <p className="section-intro">{s.intro}</p>}
 

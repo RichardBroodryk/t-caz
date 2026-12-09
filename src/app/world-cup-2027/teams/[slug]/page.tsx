@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TeamBadge, TeamName } from "@/components/TeamBadge";
+import { nicknameFor } from "@/data/teamStyles";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { teams, getTeam, groupMatches, super7Matches, knockouts, opponent, legNote, groupOf } from "@/data/teams2027";
 import { getGround, formatDate, type Fixture } from "@/data/worldCup2027";
@@ -23,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   };
 }
 
-function Route({ list, label, team }: { list: Fixture[]; label: (f: Fixture) => string; team?: boolean }) {
+function Route({ list, label, team }: { list: Fixture[]; label: (f: Fixture) => ReactNode; team?: boolean }) {
   return (
     <ul className="fixture-list">
       {list.map((f, i) => {
@@ -61,7 +64,13 @@ export default async function TeamPage({ params }: { params: Promise<Params> }) 
           <div className="breadcrumb">
             <Link href="/world-cup-2027/">World Cup 2027</Link> › <Link href="/world-cup-2027/teams/">Follow your team</Link> › {t.name}
           </div>
-          <h1>{t.flag} Follow {t.name}</h1>
+          <div className="hero-team">
+            <TeamBadge name={t.name} size={64} />
+            <div>
+              <h1>{t.flag} Follow {t.name}</h1>
+              {nicknameFor(t.name) && <p className="tagline">The {nicknameFor(t.name)}</p>}
+            </div>
+          </div>
           <p className="lead">
             {gm.length} group matches{s7.length ? ` and ${s7.length} likely Super 7 matches` : ""} in {cities.length} cities: {cities.join(", ")}.
           </p>
@@ -76,8 +85,9 @@ export default async function TeamPage({ params }: { params: Promise<Params> }) 
       <section>
         <div className="container">
           <h2 className="section-title">Group stage</h2>
-          <p className="section-intro">{groupOf(t).name}: {groupOf(t).teams.join(" · ")}</p>
-          <Route list={gm} label={(f) => `v ${opponent(f, t)}`} team />
+          <p className="section-intro">{groupOf(t).name}:</p>
+          <div className="team-chips" style={{ marginBottom: 18 }}>{groupOf(t).teams.map((n) => <TeamName key={n} name={n} nickname={false} />)}</div>
+          <Route list={gm} label={(f) => <span className="matchup"><span className="vs">v</span><TeamName name={opponent(f, t)} /></span>} team />
         </div>
       </section>
 
@@ -90,7 +100,7 @@ export default async function TeamPage({ params }: { params: Promise<Params> }) 
                 If {t.name} finish as seed {t.seed}, these are their Super 7 matches. Seeds depend on
                 group results, so book flexible or refundable travel for this stage.
               </p>
-              <Route list={[gm[gm.length - 1], ...s7]} label={(f) => (f.stage === "Group stage" ? "Last group match" : `v ${opponent(f, t)}`)} team />
+              <Route list={[gm[gm.length - 1], ...s7]} label={(f) => (f.stage === "Group stage" ? "Last group match" : <span className="matchup"><span className="vs">v</span><TeamName name={opponent(f, t)} /></span>)} team />
             </>
           ) : (
             <p className="section-intro">

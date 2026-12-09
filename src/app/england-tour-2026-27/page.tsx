@@ -4,6 +4,7 @@ import { englandTour, englandTourSources, tourDates, tourTitle } from "@/data/en
 import { getGround } from "@/data/worldCup2027";
 import TravelEssentials from "@/components/TravelEssentials";
 import SisterBanner from "@/components/SisterBanner";
+import { Matchup } from "@/components/TeamBadge";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/england-tour-2026-27/" },
@@ -20,6 +21,7 @@ export default function EnglandTourPage() {
           <span className="eyebrow">Fan travel guide · Tests &amp; ODIs</span>
           <h1>England in South Africa 2026/27</h1>
           <p className="tagline">17 December 2026 – 15 January 2027</p>
+          <p className="lead hero-team"><Matchup home="South Africa" away="England" /></p>
           <p className="lead">
             Three Tests and three ODIs over Christmas and New Year: the
             Wanderers, a Boxing Day Test at Centurion, the New Year Test at

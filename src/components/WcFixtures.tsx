@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { fixtures, stages, fixtureTitle, getGround, formatDate } from "@/data/worldCup2027";
+import { Matchup } from "@/components/TeamBadge";
+import { fixtures, stages, getGround, formatDate } from "@/data/worldCup2027";
 
 // World Cup fixtures grouped by stage; optionally only those at one ground.
 export default function WcFixtures({ groundSlug }: { groundSlug?: string }) {
@@ -20,7 +21,7 @@ export default function WcFixtures({ groundSlug }: { groundSlug?: string }) {
                     <li key={f.date + f.home}>
                       <div className="fx-date">{formatDate(f.date)}</div>
                       <div className="fx-teams">
-                        <strong>{fixtureTitle(f)}</strong>
+                        <strong><Matchup home={f.home} away={f.away} /></strong>
                         <span>
                           {groundSlug ? `${g.name}, ${g.city}` : <Link href={`/grounds/${g.slug}/`}>{g.name}, {g.city}</Link>}
                         </span>

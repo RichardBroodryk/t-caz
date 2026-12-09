@@ -389,3 +389,9 @@ export function competitionDates(c: Competition) {
   if (c.datesLabel) return c.datesLabel;
   return `${fmt(c.start, true)} – ${fmt(c.end, true)}`;
 }
+
+// The two teams in a series, e.g. "India women in South Africa" -> ["India", "South Africa"].
+export function seriesTeams(s: Series): [string, string] {
+  const visitor = s.title.split(" in ")[0].replace(/ women$/, "");
+  return [visitor, s.host];
+}
