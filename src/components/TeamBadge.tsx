@@ -1,9 +1,25 @@
 import { nicknameFor, styleFor } from "@/data/teamStyles";
 
-// T-CAZ's own colour badge for a team (not an official emblem).
+// Round national flag (flag-icons, MIT). West Indies has no national flag,
+// so it keeps a colour badge.
+const flagFile: Record<string, string> = {
+  "South Africa": "za", India: "in", Australia: "au", Pakistan: "pk", Afghanistan: "af",
+  Zimbabwe: "zw", "New Zealand": "nz", England: "gb-eng", "Sri Lanka": "lk", Bangladesh: "bd",
+  Namibia: "na", Ireland: "ie", Scotland: "gb-sct", Netherlands: "nl",
+};
+
 export function TeamBadge({ name, size = 30 }: { name: string; size?: number }) {
   const s = styleFor(name);
   if (!s) return null;
+  const f = flagFile[name];
+  if (f) {
+    return (
+      <span className="team-badge flag" style={{ width: size, height: size }} title={name}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/flags/1x1/${f}.svg`} alt="" width={size} height={size} />
+      </span>
+    );
+  }
   return (
     <span
       className="team-badge"

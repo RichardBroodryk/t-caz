@@ -67,7 +67,7 @@ export default async function TeamPage({ params }: { params: Promise<Params> }) 
           <div className="hero-team">
             <TeamBadge name={t.name} size={64} />
             <div>
-              <h1>{t.flag} Follow {t.name}</h1>
+              <h1>Follow {t.name}</h1>
               {nicknameFor(t.name) && <p className="tagline">The {nicknameFor(t.name)}</p>}
             </div>
           </div>
