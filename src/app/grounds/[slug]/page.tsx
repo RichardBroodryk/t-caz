@@ -17,6 +17,8 @@ import Sa20Fixtures from "@/components/Sa20Fixtures";
 import { englandTour, tourDates, tourTitle } from "@/data/englandTour";
 import { intlMatchesAt, matchDates } from "@/data/internationals";
 import { ClubName } from "@/components/ClubBadge";
+import PlaceItem, { PlaceCredits } from "@/components/PlaceItem";
+import { placePhoto } from "@/data/placePhotos";
 
 type Params = { slug: string };
 
@@ -158,12 +160,12 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
             <h2 className="section-title">Eat &amp; drink</h2>
             <ul className="list">
               {g.eatDrinkAreas.map((a) => (
-                <li key={a.area}>
+                <PlaceItem key={a.area} photo={placePhoto(g.slug, a.area)} alt={`${a.area}, ${g.city}`}>
                   <strong>
                     <a href={mapsLink(`${a.area}, ${place}`)} target="_blank" rel="noopener">{a.area}</a>
                   </strong>
                   <span>{a.why}</span>
-                </li>
+                </PlaceItem>
               ))}
             </ul>
           </div>
@@ -176,7 +178,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
             <h2 className="section-title">See &amp; do</h2>
             <ul className="list">
               {g.sights.map((s) => (
-                <li key={s.name}><strong>{s.name}</strong><span>{s.why}</span></li>
+                <PlaceItem key={s.name} photo={placePhoto(g.slug, s.name)} alt={s.name}><strong>{s.name}</strong><span>{s.why}</span></PlaceItem>
               ))}
             </ul>
           </div>
@@ -184,7 +186,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
             <h2 className="section-title">Day trips</h2>
             <ul className="list">
               {g.dayTrips.map((d) => (
-                <li key={d.name}><strong>{d.name}</strong><span>{d.why}</span></li>
+                <PlaceItem key={d.name} photo={placePhoto(g.slug, d.name)} alt={d.name}><strong>{d.name}</strong><span>{d.why}</span></PlaceItem>
               ))}
               <li>
                 <strong>Arriving</strong>
@@ -271,6 +273,9 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
         <div className="container">
           <BookBox place={place} label={g.city} asia={g.country === "India"} note={g.country === "India" ? "Compare prices early: big IPL matches fill hotels fast." : undefined} />
           {!g.verified && <DraftNotice />}
+          <PlaceCredits
+            items={[...g.sights.map((x) => x.name), ...g.dayTrips.map((x) => x.name), ...g.eatDrinkAreas.map((x) => x.area)].map((name) => ({ name, photo: placePhoto(g.slug, name) }))}
+          />
         </div>
       </section>
 

@@ -423,3 +423,11 @@ a.card:hover { transform: translateY(-2px); border-color: var(--gold); }
 .league-badge-ball { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e04b4b, #9b1111); border: 2px solid #fff; }
 .hero-league { display: flex; align-items: center; gap: 16px; }
 .mainnav-menu li a strong .league-badge, .mainnav-menu li strong .league-badge { margin-right: 8px; }
+
+/* Small place photos on ground-page cards */
+.list li.place-item { display: flex; gap: 14px; align-items: flex-start; }
+.place-thumb { flex: none; width: 120px; height: 80px; object-fit: cover; border-radius: 8px; background: var(--line); }
+@media (max-width: 480px) { .place-thumb { width: 88px; height: 64px; } }
+.place-credits { margin-top: 18px; font-size: 0.85rem; color: var(--muted); }
+.place-credits summary { cursor: pointer; font-weight: 600; }
+.place-credits ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; }
