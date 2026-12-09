@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { menu } from "@/lib/menu";
+import { LeagueBadge } from "@/components/ClubBadge";
 
 // Main menu: dropdowns on desktop, a tap-to-open panel on phones.
 export default function MainNav() {
@@ -78,14 +79,14 @@ export default function MainNav() {
                     item.href ? (
                       <li key={item.label}>
                         <Link href={item.href}>
-                          <strong>{item.label}</strong>
+                          <strong>{item.league && <LeagueBadge league={item.league} size={24} />}{item.label}</strong>
                           {item.note && <span>{item.note}</span>}
                         </Link>
                       </li>
                     ) : (
                       <li key={item.label} className="is-soon">
                         <strong>
-                          {item.label} <em>Soon</em>
+                          {item.league && <LeagueBadge league={item.league} size={24} />}{item.label} <em>Soon</em>
                         </strong>
                         {item.note && <span>{item.note}</span>}
                       </li>

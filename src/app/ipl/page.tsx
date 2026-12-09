@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ClubName, LeagueBadge } from "@/components/ClubBadge";
 import { ipl, iplTeams, iplGrounds } from "@/data/ipl";
 import BookBox from "@/components/BookBox";
 import SisterBanner from "@/components/SisterBanner";
@@ -17,7 +18,7 @@ export default function IplPage() {
       <section className="hero">
         <div className="container">
           <span className="eyebrow">Fan travel guide · India</span>
-          <h1>IPL travel guide</h1>
+          <div className="hero-league"><LeagueBadge league="ipl" size={60} /><h1>IPL travel guide</h1></div>
           <p className="tagline">{ipl.seasonLabel} · usually {ipl.usualWindow}</p>
           <p className="lead">
             The world&apos;s biggest T20 league: ten franchises, ten cities and
@@ -46,7 +47,7 @@ export default function IplPage() {
               return (
                 <Link key={t.short} href={`/grounds/${g.slug}/`} className="card">
                   <div className="meta">{t.city}</div>
-                  <h3>{t.name}</h3>
+                  <h3><ClubName name={t.name} /></h3>
                   <p>{g.name}{g.nickname ? ` (${g.nickname})` : ""}</p>
                   <div className="more">Stadium &amp; city guide →</div>
                 </Link>

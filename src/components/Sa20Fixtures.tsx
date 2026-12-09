@@ -1,4 +1,6 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
+import { ClubMatchup } from "@/components/ClubBadge";
 import { sa20Fixtures, sa20Playoffs, franchise, sa20When } from "@/data/sa20";
 import { getGround } from "@/data/worldCup2027";
 
@@ -6,7 +8,7 @@ import { getGround } from "@/data/worldCup2027";
 export default function Sa20Fixtures({ groundSlug, playoffs = true }: { groundSlug?: string; playoffs?: boolean }) {
   const league = sa20Fixtures.filter((m) => !groundSlug || franchise(m.home).groundSlug === groundSlug);
   const po = sa20Playoffs.filter((p) => playoffs && (!groundSlug || p.groundSlug === groundSlug));
-  const row = (key: string, title: string, gSlug: string, start: string, strong = false) => {
+  const row = (key: string, title: ReactNode, gSlug: string, start: string, strong = false) => {
     const g = getGround(gSlug)!;
     const w = sa20When(start);
     return (
@@ -28,7 +30,7 @@ export default function Sa20Fixtures({ groundSlug, playoffs = true }: { groundSl
   return (
     <ul className="fixture-list">
       {league.map((m) =>
-        row(m.start + m.home, `${franchise(m.home).name} v ${franchise(m.away).name}`, franchise(m.home).groundSlug, m.start)
+        row(m.start + m.home, <ClubMatchup home={franchise(m.home).name} away={franchise(m.away).name} />, franchise(m.home).groundSlug, m.start)
       )}
       {po.map((p) => row(p.stage, p.stage, p.groundSlug, p.start, true))}
     </ul>

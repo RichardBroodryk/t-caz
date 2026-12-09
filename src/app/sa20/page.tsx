@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ClubName, LeagueBadge } from "@/components/ClubBadge";
 import { sa20, franchises, sa20Sources } from "@/data/sa20";
 import { getGround } from "@/data/worldCup2027";
 import Sa20Fixtures from "@/components/Sa20Fixtures";
@@ -19,7 +20,7 @@ export default function Sa20Page() {
       <section className="hero">
         <div className="container">
           <span className="eyebrow">Fan travel guide · South Africa</span>
-          <h1>SA20 2027</h1>
+          <div className="hero-league"><LeagueBadge league="sa20" size={60} /><h1>SA20 2027</h1></div>
           <p className="tagline">{sa20.season} · {sa20.datesLabel}</p>
           <p className="lead">
             South Africa&apos;s summer T20 league: six franchises, packed grass
@@ -44,7 +45,7 @@ export default function Sa20Page() {
               return (
                 <Link key={f.name} href={`/grounds/${g.slug}/`} className="card">
                   <div className="meta">{f.city}</div>
-                  <h3>{f.name}</h3>
+                  <h3><ClubName name={f.name} /></h3>
                   <p>Home: {g.name}</p>
                   <div className="more">Ground &amp; city guide →</div>
                 </Link>

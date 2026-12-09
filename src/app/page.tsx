@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Matchup } from "@/components/TeamBadge";
+import { LeagueBadge } from "@/components/ClubBadge";
 import { site } from "@/lib/site";
 import { grounds, tournament, countryFlag, headlineFixtures, getGround, formatDate } from "@/data/worldCup2027";
 import SisterBanner from "@/components/SisterBanner";
@@ -107,25 +108,25 @@ export default function HomePage() {
             </Link>
             <Link className="card" href="/sa20/">
               <div className="meta">Live now</div>
-              <h3>SA20 2027</h3>
+              <h3 className="team-name"><LeagueBadge league="sa20" size={30} />SA20 2027</h3>
               <p>17 January – 21 February: all six franchises, their grounds and the Final at Newlands.</p>
               <div className="more">Plan your SA20 trip →</div>
             </Link>
             <Link className="card" href="/ipl/">
               <div className="meta">Live now</div>
-              <h3>IPL</h3>
+              <h3 className="team-name"><LeagueBadge league="ipl" size={30} />IPL</h3>
               <p>India&apos;s big one: all ten franchise cities, stadium access, where to stay and what to see.</p>
               <div className="more">Plan your IPL trip →</div>
             </Link>
             <Link className="card" href="/big-bash/">
               <div className="meta">On now · to 26 Jan</div>
-              <h3>Big Bash League</h3>
+              <h3 className="team-name"><LeagueBadge league="big-bash" size={30} />Big Bash League</h3>
               <p>Australia&apos;s summer T20: the SCG, MCG, Adelaide Oval and Optus Stadium.</p>
               <div className="more">Plan a BBL trip →</div>
             </Link>
             <Link className="card" href="/the-hundred/">
               <div className="meta">3–29 Aug 2027</div>
-              <h3>The Hundred</h3>
+              <h3 className="team-name"><LeagueBadge league="the-hundred" size={30} />The Hundred</h3>
               <p>Lord&apos;s, The Oval, Old Trafford and five more grounds across England and Wales.</p>
               <div className="more">Plan a Hundred trip →</div>
             </Link>

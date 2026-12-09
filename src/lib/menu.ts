@@ -3,7 +3,8 @@ import { iplTeams } from "@/data/ipl";
 
 // The main menu. An item without href shows as "Soon" (not a link)
 // until its guide is published.
-export type MenuItem = { label: string; href?: string; note?: string };
+import type { LeagueKey } from "@/data/clubStyles";
+export type MenuItem = { label: string; href?: string; note?: string; league?: LeagueKey };
 export type MenuSection = { label: string; href?: string; logo?: string; items?: MenuItem[] };
 
 export const menu: MenuSection[] = [
@@ -54,11 +55,11 @@ export const menu: MenuSection[] = [
   {
     label: "Leagues",
     items: [
-      { label: "SA20 2027", href: "/sa20/", note: "All 34 matches · Final at Newlands 21 Feb" },
-      { label: "IPL", href: "/ipl/", note: "India · 10 franchise cities and stadiums" },
-      { label: "The Hundred", href: "/the-hundred/", note: "England & Wales · 3–29 Aug 2027" },
-      { label: "Big Bash League", href: "/big-bash/", note: "Australia · to 26 Jan 2027" },
-      { label: "Caribbean Premier League", note: "West Indies · August – September" },
+      { label: "SA20 2027", league: "sa20", href: "/sa20/", note: "All 34 matches · Final at Newlands 21 Feb" },
+      { label: "IPL", league: "ipl", href: "/ipl/", note: "India · 10 franchise cities and stadiums" },
+      { label: "The Hundred", league: "the-hundred", href: "/the-hundred/", note: "England & Wales · 3–29 Aug 2027" },
+      { label: "Big Bash League", league: "big-bash", href: "/big-bash/", note: "Australia · to 26 Jan 2027" },
+      { label: "Caribbean Premier League", league: "cpl", note: "West Indies · August – September" },
     ],
   },
   { label: "About", href: "/about/" },

@@ -1,3 +1,5 @@
+import { ClubName, LeagueBadge } from "@/components/ClubBadge";
+import type { LeagueKey } from "@/data/clubStyles";
 import Link from "next/link";
 import type { League } from "@/data/leagues";
 import SisterBanner from "@/components/SisterBanner";
@@ -11,7 +13,7 @@ export default function LeagueGuide({ league: l }: { league: League }) {
       <section className="hero">
         <div className="container">
           <span className="eyebrow">Fan travel guide · {l.country}</span>
-          <h1>{l.flag} {l.name}</h1>
+          <div className="hero-league"><LeagueBadge league={l.slug as LeagueKey} size={60} /><h1>{l.name}</h1></div>
           <p className="tagline">{l.datesLabel}</p>
           <p className="lead">{l.intro}</p>
           <div className="info-row">
@@ -29,7 +31,7 @@ export default function LeagueGuide({ league: l }: { league: League }) {
             {l.venues.map((v) => (
               <div key={v.team} className="card">
                 <div className="meta">{v.city}</div>
-                <h3>{v.team}</h3>
+                <h3><ClubName name={v.team} /></h3>
                 <p><strong>{v.ground}</strong></p>
                 <p style={{ marginTop: 8 }}>🚆 {v.gettingThere}</p>
                 <p style={{ marginTop: 8 }}>🛏 Stay: {v.stay}</p>

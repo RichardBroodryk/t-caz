@@ -16,6 +16,7 @@ import { franchiseAt, sa20 } from "@/data/sa20";
 import Sa20Fixtures from "@/components/Sa20Fixtures";
 import { englandTour, tourDates, tourTitle } from "@/data/englandTour";
 import { intlMatchesAt, matchDates } from "@/data/internationals";
+import { ClubName } from "@/components/ClubBadge";
 
 type Params = { slug: string };
 
@@ -100,7 +101,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
                 <h2 className="section-title" style={{ marginTop: 28 }}>SA20</h2>
                 <ul className="list">
                   <li>
-                    <strong>Home of {franchise.name}</strong>
+                    <strong>Home of <ClubName name={franchise.name} /></strong>
                     <span>{sa20.season}: {sa20.datesLabel}</span>
                   </li>
                 </ul>
@@ -116,7 +117,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
               <ul className="list">
                 {iplTeam && (
                   <li>
-                    <strong>Home of {iplTeam.name}</strong>
+                    <strong>Home of <ClubName name={iplTeam.name} /></strong>
                     <span>{ipl.seasonLabel}: usually {ipl.usualWindow}. Fixtures are published a few weeks before the season.</span>
                   </li>
                 )}
