@@ -29,6 +29,10 @@ export const sources: Source[] = [
     label: "ICC — final and semi-final venues",
     url: "https://www.icc-cricket.com/tournaments/icc-cricket-world-cup-2027/news/icc-men-s-cricket-world-cup-final-and-semi-final-venues-revealed",
   },
+  {
+    label: "ICC — path to 2027: qualifier format",
+    url: "https://www.icc-cricket.com/tournaments/icc-cricket-world-cup-2027/news/path-to-2027-world-cup-qualifier-format-confirmed",
+  },
 ];
 
 export const officialScheduleUrl = sources[0].url;
@@ -44,6 +48,10 @@ export const tournament = {
   venues: 12,
   countries: 3,
   format: [
+    {
+      stage: "Still to qualify",
+      text: "The last four places are decided at the World Cup Qualifier, 26 February – 21 March 2027: West Indies, Ireland, Netherlands, Scotland, Oman and the USA, plus four teams from the playoff in Nepal (ends 21 December 2026, with Namibia among the contenders).",
+    },
     {
       stage: "Super Series",
       text: "From 2 October in Windhoek: the three lowest-ranked of the 14 qualified teams play off. The team that comes through joins the group stage.",

@@ -40,7 +40,7 @@ export const leagues: League[] = [
     intro:
       "100-ball cricket in England and Wales, with men's and women's matches played as double-headers at eight famous grounds — Lord's, The Oval, Old Trafford and more.",
     status:
-      "2027 runs from 3 to 29 August, with semi-finals added for the first time. The full fixture list and knockout venues are due to be announced in January 2027.",
+      "2027 runs from 3 to 29 August. New this year: semi-finals on Friday 27 and Saturday 28 August (1st v 4th, 2nd v 3rd) and the Final on Sunday 29 August. The full fixture list and knockout venues are due in January 2027 — book flexible hotels for the last weekend until the venues are named.",
     timeNote: "UK summer time (BST) is one hour behind South Africa",
     officialUrl: "https://www.thehundred.com",
     venues: [
@@ -59,7 +59,7 @@ export const leagues: League[] = [
       { title: "Double-headers", text: "Most days have a women's and a men's match at the same ground — one ticket usually covers both." },
       { title: "Combine with a Test", text: "England's home Test summer runs either side of The Hundred — check the ECB schedule to add a Test to your trip." },
     ],
-    sources: [{ label: "The Hundred — 2027 dates and semi-finals", url: "https://www.thehundred.com/news/4616800/the-hundred-confirms-2027-dates-and-move-to-semi-finals" }],
+    sources: [{ label: "The Hundred — 2027 dates and semi-finals", url: "https://www.thehundred.com/news/4616800/the-hundred-confirms-2027-dates-and-move-to-semi-finals" }, { label: "ECB — 2027 dates and semi-finals", url: "https://www.ecb.co.uk/news/4616800/the-hundred-confirms-2027-dates-and-move-to-semi-finals" }],
   },
   {
     slug: "big-bash",
