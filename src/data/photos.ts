@@ -6,6 +6,8 @@ const ccBy4 = { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by
 const ccBy2 = { name: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/" };
 const ccBy3 = { name: "CC BY 3.0", url: "https://creativecommons.org/licenses/by/3.0/" };
 const cc0 = { name: "CC0 (public domain)", url: "https://creativecommons.org/publicdomain/zero/1.0/" };
+const ccBySa2 = { name: "CC BY-SA 2.0", url: "https://creativecommons.org/licenses/by-sa/2.0/" };
+const ccBySa3 = { name: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0/" };
 const ccBySa4 = { name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" };
 
 export const groundPhotos: Record<string, Photo> = {
@@ -45,4 +47,11 @@ export const groundPhotos: Record<string, Photo> = {
   "sawai-mansingh-jaipur": { src: "/photos/sawai-mansingh-jaipur.webp", alt: "Sawai Mansingh Stadium under lights", credit: "Photo: Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Sawai-Mansingh-Stadium-Jaipur.jpg", license: cc0 },
   "ekana-lucknow": { src: "/photos/ekana-lucknow.webp", alt: "Inside the Ekana Cricket Stadium, Lucknow", credit: "Photo: Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Ekana_Cricket_Stadium,_Lucknow.jpg", license: ccBySa4 },
   "mullanpur-chandigarh": { src: "/photos/mullanpur-chandigarh.webp", alt: "Aerial view of the Maharaja Yadavindra Singh Stadium, Mullanpur", credit: "Photo: Drtyuo / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Maharaja_Yadavindra_Singh_International_Cricket_Stadium.png", license: ccBySa4, modified: "resized" },
+  "rajiv-gandhi-hyderabad": { src: "/photos/rajiv-gandhi-hyderabad.webp", alt: "A packed Rajiv Gandhi Stadium under lights at IPL 2025", credit: "Photo: Naren.Ayinala / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Rajiv_Gandhi_International_Cricket_Stadium.jpg", license: ccBy4, position: "center 75%" },
+  "wankhede-mumbai": { src: "/photos/wankhede-mumbai.webp", alt: "Wankhede Stadium during the 2011 World Cup final", credit: "Photo: G patkar / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Wankhede_Stadium.jpg", license: ccBySa3 },
+  "chepauk-chennai": { src: "/photos/chepauk-chennai.webp", alt: "The stands of Chepauk seen from the road", credit: "Photo: Pinakpani / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:M._A._Chidambaram_Stadium_or_Chepauk_stadium_in_Chennai_07.jpg", license: ccBySa4 },
+  "chinnaswamy-bengaluru": { src: "/photos/chinnaswamy-bengaluru.webp", alt: "A full Chinnaswamy Stadium during an IPL match", credit: "Photo: Ashwin Kumar / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Chinnaswamy_Stadium_MI_vs_RCB.jpg", license: ccBySa2 },
+  "eden-gardens-kolkata": { src: "/photos/eden-gardens-kolkata.webp", alt: "Fans at Eden Gardens during a Test match", credit: "Photo: Marajozkee / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Eden_Garden_Stadium_Kolkata_MB01.jpg", license: ccBySa4 },
+  "arun-jaitley-delhi": { src: "/photos/arun-jaitley-delhi.webp", alt: "Arun Jaitley Stadium during the 2023 World Cup", credit: "Photo: Paramgoel / Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Arun_Jaitley_Stadium_during_World_Cup_2023.jpg", license: ccBySa4 },
+  "narendra-modi-ahmedabad": { src: "/photos/narendra-modi-ahmedabad.webp", alt: "The vast bowl of the Narendra Modi Stadium", credit: "Photo: Wikimedia Commons", sourceUrl: "https://commons.wikimedia.org/wiki/File:Narendra_Modi_Stadium_view_from_the_gallery.jpg", license: ccBySa4 },
 };

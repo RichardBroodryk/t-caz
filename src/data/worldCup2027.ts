@@ -70,6 +70,7 @@ export type Photo = {
   sourceUrl?: string;
   license?: { name: string; url: string };
   modified?: string;
+  position?: string; // CSS background-position, e.g. "center 75%"
 };
 
 export type Country = "South Africa" | "Zimbabwe" | "Namibia" | "India";

@@ -6,7 +6,7 @@ export function heroStyle(photo?: Photo): React.CSSProperties | undefined {
   return {
     backgroundImage: `linear-gradient(90deg, rgba(6,41,26,0.9) 0%, rgba(6,41,26,0.66) 50%, rgba(6,41,26,0.25) 100%), url(${photo.src})`,
     backgroundSize: "cover",
-    backgroundPosition: "center",
+    backgroundPosition: photo.position ?? "center",
   };
 }
 
