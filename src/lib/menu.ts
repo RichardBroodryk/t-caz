@@ -36,6 +36,7 @@ export const menu: MenuSection[] = [
       { label: "🇮🇳 Australia in India", href: "/internationals/men/#australia-in-india", note: "5 Tests · 21 Jan – 3 Mar" },
       { label: "🇮🇳 Sri Lanka & Zimbabwe in India", href: "/internationals/men/#sri-lanka-in-india", note: "ODIs & T20Is · Dec – Jan" },
       { label: "🇳🇿 Sri Lanka in New Zealand", href: "/internationals/men/#sri-lanka-in-new-zealand", note: "ODIs, T20Is & Tests · Jan – Feb" },
+      { label: "🏆 Upcoming competitions", href: "/internationals/men/#competitions", note: "World Cup Qualifier, PSL, ILT20 and more" },
     ],
   },
   {
@@ -47,6 +48,7 @@ export const menu: MenuSection[] = [
       { label: "🇱🇰 Australia & England women in Sri Lanka", href: "/internationals/women/#australia-women-in-sri-lanka", note: "Dec, Feb & Mar" },
       { label: "🇳🇿 Bangladesh women in New Zealand", href: "/internationals/women/#bangladesh-women-in-new-zealand", note: "T20Is & ODIs · 10–23 Dec" },
       { label: "🌴 Pakistan women in the West Indies", href: "/internationals/women/#pakistan-women-in-west-indies", note: "Dominica · 8–20 Dec" },
+      { label: "🏆 Upcoming competitions", href: "/internationals/women/#competitions", note: "WPL, Champions Trophy, U19 World Cup" },
     ],
   },
   {

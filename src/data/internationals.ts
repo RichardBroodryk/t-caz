@@ -352,3 +352,40 @@ export function venueNote(city: string) {
   const key = city.toLowerCase();
   return Object.values(extraSaVenues).find((v) => v.city.toLowerCase() === key)?.note;
 }
+
+// ---------- Upcoming competitions (listed only; no full guide yet unless href) ----------
+// Source: Wikipedia tournament pages, checked 9 December 2026.
+
+export type Competition = {
+  gender: Gender;
+  name: string;
+  flag: string;
+  start: string;
+  end: string;
+  where: string;
+  text: string;
+  href?: string; // T-CAZ guide, if there is one
+  datesLabel?: string; // when dates are not confirmed
+};
+
+export const competitions: Competition[] = [
+  // Women
+  { gender: "women", name: "Women's Premier League (WPL)", flag: "🇮🇳", start: "2027-01-14", end: "2027-02-07", where: "Mumbai & Vadodara, India", text: "India's women's T20 league: five franchises, with matches at the Wankhede and the BCA Stadium in Vadodara." },
+  { gender: "women", name: "ICC Under-19 Women's T20 World Cup", flag: "🇧🇩", start: "2027-01-21", end: "2027-02-06", where: "Bangladesh & Nepal", text: "16 teams. Venues in Chattogram and Sylhet (Bangladesh) and Kirtipur and Mulpani near Kathmandu (Nepal)." },
+  { gender: "women", name: "ICC Women's Champions Trophy", flag: "🇮🇳", start: "2027-02-14", end: "2027-02-28", where: "Mumbai & Vadodara, India", text: "The first edition: six teams, T20 format, at the Brabourne Stadium in Mumbai and the BCA Stadium in Vadodara." },
+  { gender: "women", name: "The Hundred (women's competition)", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", start: "2027-08-03", end: "2027-08-29", where: "England & Wales", text: "Double-headers with the men at eight grounds, with semi-finals on 27–28 August and the Final on 29 August.", href: "/the-hundred/" },
+  // Men
+  { gender: "men", name: "ILT20 (International League T20)", flag: "🇦🇪", start: "2026-11-22", end: "2026-12-20", where: "Dubai, Abu Dhabi & Sharjah, UAE", text: "The UAE's T20 league, moved earlier this season to avoid clashing with SA20." },
+  { gender: "men", name: "Big Bash League", flag: "🇦🇺", start: "2026-12-12", end: "2027-01-26", where: "Australia", text: "Australia's summer T20 league at the MCG, SCG, Adelaide Oval, Optus Stadium and more.", href: "/big-bash/" },
+  { gender: "men", name: "SA20", flag: "🇿🇦", start: "2027-01-17", end: "2027-02-21", where: "South Africa", text: "All six franchises and every match, with the Final at Newlands.", href: "/sa20/" },
+  { gender: "men", name: "ICC Men's Cricket World Cup Qualifier", flag: "🇿🇦", start: "2027-02-26", end: "2027-03-21", where: "Benoni & Potchefstroom (South Africa), Windhoek (Namibia)", text: "Ten teams play for the last four places at the 2027 World Cup, at Willowmoore Park, JB Marks Oval and the Namibia Cricket Ground." },
+  { gender: "men", name: "Pakistan Super League (PSL)", flag: "🇵🇰", start: "2027-03-18", end: "2027-05-02", where: "Pakistan", text: "Eight franchises in Pakistan's T20 league." },
+  { gender: "men", name: "IPL 2027", flag: "🇮🇳", start: "2027-03-20", end: "2027-05-31", datesLabel: "Late March – May 2027 (to be confirmed)", where: "India", text: "Expected late March to late May; dates and fixtures not announced yet. Our guide covers all ten franchise cities.", href: "/ipl/" },
+  { gender: "men", name: "The Hundred (men's competition)", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", start: "2027-08-03", end: "2027-08-29", where: "England & Wales", text: "Eight teams at Lord's, The Oval, Old Trafford and more; fixtures due in January.", href: "/the-hundred/" },
+  { gender: "men", name: "ICC Men's Cricket World Cup 2027", flag: "🇿🇦", start: "2027-10-02", end: "2027-11-21", where: "South Africa, Zimbabwe & Namibia", text: "14 teams, 57 matches, 12 grounds.", href: "/world-cup-2027/" },
+];
+
+export function competitionDates(c: Competition) {
+  if (c.datesLabel) return c.datesLabel;
+  return `${fmt(c.start, true)} – ${fmt(c.end, true)}`;
+}

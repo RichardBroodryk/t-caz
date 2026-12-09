@@ -1,6 +1,8 @@
 import Link from "next/link";
 import {
   type Gender,
+  competitionDates,
+  competitions,
   extraSaVenues,
   intlSources,
   matchDates,
@@ -121,6 +123,35 @@ export default function InternationalsPage({ gender }: { gender: Gender }) {
           </div>
         </section>
       ))}
+
+      <section id="competitions" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <h2 className="section-title">Upcoming competitions</h2>
+          <p className="section-intro">Tournaments and leagues coming up. Dates are as announced so far — full travel guides follow where marked.</p>
+          <div className="grid">
+            {competitions
+              .filter((c) => c.gender === gender)
+              .map((c) => {
+                const inner = (
+                  <>
+                    <div className="meta">
+                      <SeriesStatus start={c.start} end={c.end} />
+                      {competitionDates(c)}
+                    </div>
+                    <h3>{c.flag} {c.name}</h3>
+                    <p><strong>{c.where}.</strong> {c.text}</p>
+                    {c.href && <div className="more">Travel guide →</div>}
+                  </>
+                );
+                return c.href ? (
+                  <Link className="card" href={c.href} key={c.name}>{inner}</Link>
+                ) : (
+                  <div className="card" key={c.name}>{inner}</div>
+                );
+              })}
+          </div>
+        </div>
+      </section>
 
       {saVenuesUsed.size > 0 && (
         <section style={{ paddingTop: 0 }}>
