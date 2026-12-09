@@ -1,4 +1,4 @@
-import { hotelsLink, partnerLinks } from "@/lib/booking";
+import { hotelsLink, partnerLinks, toursLink } from "@/lib/booking";
 
 type Props = { place: string; label: string; note?: string; toursHref?: string; hotelsHref?: string; asia?: boolean; goCity?: boolean };
 
@@ -11,7 +11,7 @@ export default function BookBox({ place, label, note = "Compare prices early: Wo
         <a className="btn btn-gold" href={hotelsHref ?? hotelsLink(place)} target="_blank" rel="sponsored noopener">
           Hotels in {label}
         </a>
-        <a className="btn btn-ghost" href={toursHref ?? partnerLinks.toursKlook} target="_blank" rel="sponsored noopener">
+        <a className="btn btn-ghost" href={toursHref ?? toursLink(label)} target="_blank" rel="sponsored noopener">
           Tours &amp; activities
         </a>
         <a className="btn btn-ghost" href={partnerLinks.flightsKiwi} target="_blank" rel="sponsored noopener">
@@ -23,6 +23,7 @@ export default function BookBox({ place, label, note = "Compare prices early: Wo
       </div>
       <div className="more-links">
         <span>More for your trip:</span>
+        <a href={partnerLinks.toursKlook} target="_blank" rel="sponsored noopener">Tours &amp; deals (Klook)</a>
         <a href={partnerLinks.transfersKiwitaxi} target="_blank" rel="sponsored noopener">Airport transfers (Kiwitaxi)</a>
         {goCity && (
           <a href={partnerLinks.cityPassGoCity} target="_blank" rel="sponsored noopener">City sightseeing passes (Go City)</a>

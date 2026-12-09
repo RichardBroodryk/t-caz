@@ -1,4 +1,4 @@
-import { partnerLinks } from "@/lib/booking";
+import { partnerLinks, toursLink } from "@/lib/booking";
 
 // Travel essentials for fans travelling to the World Cup (affiliate partners).
 export default function TravelEssentials() {
@@ -33,6 +33,7 @@ export default function TravelEssentials() {
       title: "Safaris, tours & day trips",
       text: "Game drives, Table Mountain, Robben Island, Victoria Falls activities and more.",
       links: [
+        { label: "Things to do in South Africa (GetYourGuide)", href: toursLink("South Africa") },
         { label: "Tours & deals (Klook)", href: partnerLinks.toursKlook },
       ],
     },
