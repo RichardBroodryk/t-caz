@@ -34,7 +34,6 @@ export default function TravelEssentials() {
       text: "Game drives, Table Mountain, Robben Island, Victoria Falls activities and more.",
       links: [
         { label: "Tours & deals (Klook)", href: partnerLinks.toursKlook },
-        { label: "City sightseeing passes (Go City)", href: partnerLinks.cityPassGoCity },
       ],
     },
   ];

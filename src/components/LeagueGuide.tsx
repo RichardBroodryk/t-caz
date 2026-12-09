@@ -58,7 +58,7 @@ export default function LeagueGuide({ league: l }: { league: League }) {
 
       <section style={{ paddingTop: 0 }}>
         <div className="container">
-          <BookBox place={l.country} label={l.country} note="Compare prices early: big matches and holiday weeks book out fast." />
+          <BookBox place={l.country} label={l.country} goCity note="Compare prices early: big matches and holiday weeks book out fast." />
           <DraftNotice />
         </div>
       </section>
