@@ -1,7 +1,8 @@
 // Small photos for the See & do, Day trips and Eat & drink cards.
 // All from Wikimedia Commons under free licences (CC BY, CC BY-SA, CC0 or public domain);
 // cropped and resized. Credits are listed on each ground page.
-export type PlacePhoto = { src: string; credit: string; sourceUrl: string; license: { name: string; url: string } };
+// Photos without a sourceUrl/license were supplied by the site owner.
+export type PlacePhoto = { src: string; credit: string; sourceUrl?: string; license?: { name: string; url: string } };
 
 const placePhotos: Record<string, PlacePhoto> = {
   "wanderers-johannesburg|Apartheid Museum": { src: "/photos/places/wanderers-johannesburg-apartheid-museum.webp", credit: "NJR ZA", sourceUrl: "https://commons.wikimedia.org/wiki/File:South_Africa-Johannesburg-Apartheid_Museum001.jpg", license: { name: "CC BY-SA 3.0", url: "https://creativecommons.org/licenses/by-sa/3.0" } },
@@ -130,6 +131,10 @@ const placePhotos: Record<string, PlacePhoto> = {
   "mullanpur-chandigarh|Sukhna Lake": { src: "/photos/places/mullanpur-chandigarh-sukhna-lake.webp", credit: "Original: Biswarup Ganguly Derivative work: UnpetitproleX", sourceUrl: "https://commons.wikimedia.org/wiki/File:Shikara_-_Sukhna_Lake_-_Chandigarh_2016-08-07_(edit).jpg", license: { name: "CC BY 3.0", url: "https://creativecommons.org/licenses/by/3.0" } },
   "mullanpur-chandigarh|Capitol Complex": { src: "/photos/places/mullanpur-chandigarh-capitol-complex.webp", credit: "UnpetitproleX", sourceUrl: "https://commons.wikimedia.org/wiki/File:Palace_of_Assembly_Chandigarh.jpg", license: { name: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0" } },
   "mullanpur-chandigarh|Kasauli & Shimla": { src: "/photos/places/mullanpur-chandigarh-kasauli-shimla.webp", credit: "Paper Jewels", sourceUrl: "https://commons.wikimedia.org/wiki/File:Kasauli-market.jpg", license: { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0" } },
+  "buffalo-park-kugompo|The Wild Coast": { src: "/photos/places/buffalo-park-kugompo-the-wild-coast.webp", credit: "Photo supplied to T-CAZ" },
+  "harare-sports-club|Mukuvisi Woodlands": { src: "/photos/places/harare-sports-club-mukuvisi-woodlands.webp", credit: "Photo supplied to T-CAZ" },
+  "namibia-cricket-ground-windhoek|Klein Windhoek": { src: "/photos/places/namibia-cricket-ground-windhoek-klein-windhoek.webp", credit: "Photo supplied to T-CAZ" },
+  "wanderers-johannesburg|4th Avenue, Parkhurst": { src: "/photos/places/wanderers-johannesburg-4th-avenue-parkhurst.webp", credit: "Photo supplied to T-CAZ" },
 };
 
 export function placePhoto(groundSlug: string, name: string): PlacePhoto | undefined {
