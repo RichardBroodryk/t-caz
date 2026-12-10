@@ -54,6 +54,7 @@ export const placeLinks: Record<string, { href: string; label: string }> = {
   "newlands-cape-town|Table Mountain": { href: "https://klook.tpx.lu/ylGvQAIn", label: "Table Mountain & Bo-Kaap day tour (Klook)" },
   "newlands-cape-town|Stellenbosch & Franschhoek": { href: klookWineTram, label: "Wine tram day tour from Cape Town (Klook)" },
   "newlands-cape-town|Constantia wine route": { href: "https://klook.tpx.lu/kfNoOJl1", label: "Groot Constantia wine tasting (Klook)" },
+  "newlands-cape-town|Sunset catamaran cruise": { href: "https://klook.tpx.lu/hQD1mRPW", label: "Book a sunset catamaran cruise (Klook)" },
   "boland-park-paarl|Franschhoek Wine Tram": { href: klookWineTram, label: "Wine tram day tour (Klook)" },
   "victoria-falls|Victoria Falls rainforest walk": { href: klookVictoriaFalls, label: "Victoria Falls tours & activities (Klook)" },
   "victoria-falls|Zambezi sunset cruise": { href: klookVictoriaFalls, label: "Compare Victoria Falls activities (Klook)" },

@@ -247,6 +247,7 @@ export const grounds: Ground[] = [
       { name: "Kirstenbosch National Botanical Garden", why: "Right next door to Newlands; the tree-canopy walkway is a highlight" },
       { name: "Robben Island", why: "Ferry and tour from the Waterfront — book ahead" },
       { name: "Boulders Beach", why: "The African penguin colony near Simon's Town" },
+      { name: "Sunset catamaran cruise", why: "Table Bay at sunset, about 1.5 hours on the water" },
     ],
     dayTrips: [
       { name: "Cape Point & the peninsula", why: "Chapman's Peak Drive, Boulders and the Cape of Good Hope in one day" },
