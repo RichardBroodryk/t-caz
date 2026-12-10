@@ -157,6 +157,7 @@ const placePhotos: Record<string, PlacePhoto> = {
   "harare-sports-club|Sam Levy's Village, Borrowdale": { src: "/photos/places/harare-sports-club-sam-levy-s-village-borrowdale.webp", credit: "Photo supplied to T-CAZ" },
   "rajiv-gandhi-hyderabad|Banjara Hills & Jubilee Hills": { src: "/photos/places/rajiv-gandhi-hyderabad-banjara-hills-jubilee-hills.webp", credit: "Photo supplied to T-CAZ" },
   "narendra-modi-ahmedabad|SG Highway & Prahlad Nagar": { src: "/photos/places/narendra-modi-ahmedabad-sg-highway-prahlad-nagar.webp", credit: "Photo supplied to T-CAZ" },
+  "victoria-falls|Victoria Falls town centre": { src: "/photos/places/victoria-falls-victoria-falls-town-centre.webp", credit: "Photo supplied to T-CAZ" },
 };
 
 export function placePhoto(groundSlug: string, name: string): PlacePhoto | undefined {
