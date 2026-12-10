@@ -146,6 +146,10 @@ const placePhotos: Record<string, PlacePhoto> = {
   "buffalo-park-kugompo|Nahoon Reef": { src: "/photos/places/buffalo-park-kugompo-nahoon-reef.webp", credit: "Photo supplied to T-CAZ" },
   "buffalo-park-kugompo|Vincent": { src: "/photos/places/buffalo-park-kugompo-vincent.webp", credit: "Photo supplied to T-CAZ" },
   "buffalo-park-kugompo|The Esplanade, Quigney": { src: "/photos/places/buffalo-park-kugompo-the-esplanade-quigney.webp", credit: "Photo supplied to T-CAZ" },
+  "st-georges-park-gqeberha|Stanley Street, Richmond Hill": { src: "/photos/places/st-georges-park-gqeberha-stanley-street-richmond-hill.webp", credit: "Photo supplied to T-CAZ" },
+  "supersport-park-centurion|Brooklyn & Hazelwood, Pretoria": { src: "/photos/places/supersport-park-centurion-brooklyn-hazelwood-pretoria.webp", credit: "Photo supplied to T-CAZ" },
+  "wanderers-johannesburg|Melrose Arch": { src: "/photos/places/wanderers-johannesburg-melrose-arch.webp", credit: "Photo supplied to T-CAZ" },
+  "wanderers-johannesburg|Rosebank": { src: "/photos/places/wanderers-johannesburg-rosebank.webp", credit: "Photo supplied to T-CAZ" },
 };
 
 export function placePhoto(groundSlug: string, name: string): PlacePhoto | undefined {
