@@ -150,6 +150,8 @@ const placePhotos: Record<string, PlacePhoto> = {
   "supersport-park-centurion|Brooklyn & Hazelwood, Pretoria": { src: "/photos/places/supersport-park-centurion-brooklyn-hazelwood-pretoria.webp", credit: "Photo supplied to T-CAZ" },
   "wanderers-johannesburg|Melrose Arch": { src: "/photos/places/wanderers-johannesburg-melrose-arch.webp", credit: "Photo supplied to T-CAZ" },
   "wanderers-johannesburg|Rosebank": { src: "/photos/places/wanderers-johannesburg-rosebank.webp", credit: "Photo supplied to T-CAZ" },
+  "newlands-cape-town|Constantia wine route": { src: "/photos/places/newlands-cape-town-constantia-wine-route.webp", credit: "Photo supplied to T-CAZ" },
+  "newlands-cape-town|Sunset catamaran cruise": { src: "/photos/places/newlands-cape-town-sunset-catamaran-cruise.webp", credit: "Photo supplied to T-CAZ" },
 };
 
 export function placePhoto(groundSlug: string, name: string): PlacePhoto | undefined {
