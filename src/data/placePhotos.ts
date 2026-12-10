@@ -141,6 +141,8 @@ const placePhotos: Record<string, PlacePhoto> = {
   "wankhede-mumbai|Lower Parel": { src: "/photos/places/wankhede-mumbai-lower-parel.webp", credit: "Photo supplied to T-CAZ" },
   "sawai-mansingh-jaipur|C-Scheme": { src: "/photos/places/sawai-mansingh-jaipur-c-scheme.webp", credit: "Photo supplied to T-CAZ" },
   "ekana-lucknow|Aminabad & Chowk": { src: "/photos/places/ekana-lucknow-aminabad-chowk.webp", credit: "Photo supplied to T-CAZ" },
+  "queens-sports-club-bulawayo|Suburbs & city centre": { src: "/photos/places/queens-sports-club-bulawayo-suburbs-city-centre.webp", credit: "Photo supplied to T-CAZ" },
+  "harare-sports-club|Avondale": { src: "/photos/places/harare-sports-club-avondale.webp", credit: "Photo supplied to T-CAZ" },
 };
 
 export function placePhoto(groundSlug: string, name: string): PlacePhoto | undefined {
