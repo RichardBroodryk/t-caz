@@ -135,6 +135,10 @@ const placePhotos: Record<string, PlacePhoto> = {
   "harare-sports-club|Mukuvisi Woodlands": { src: "/photos/places/harare-sports-club-mukuvisi-woodlands.webp", credit: "Photo supplied to T-CAZ" },
   "namibia-cricket-ground-windhoek|Klein Windhoek": { src: "/photos/places/namibia-cricket-ground-windhoek-klein-windhoek.webp", credit: "Photo supplied to T-CAZ" },
   "wanderers-johannesburg|4th Avenue, Parkhurst": { src: "/photos/places/wanderers-johannesburg-4th-avenue-parkhurst.webp", credit: "Photo supplied to T-CAZ" },
+  "supersport-park-centurion|Cullinan": { src: "/photos/places/supersport-park-centurion-cullinan.webp", credit: "Photo supplied to T-CAZ" },
+  "mullanpur-chandigarh|Sector 17 & Sector 26, Chandigarh": { src: "/photos/places/mullanpur-chandigarh-sector-17-sector-26-chandigarh.webp", credit: "Photo supplied to T-CAZ" },
+  "chepauk-chennai|Nungambakkam": { src: "/photos/places/chepauk-chennai-nungambakkam.webp", credit: "Photo supplied to T-CAZ" },
+  "wankhede-mumbai|Lower Parel": { src: "/photos/places/wankhede-mumbai-lower-parel.webp", credit: "Photo supplied to T-CAZ" },
 };
 
 export function placePhoto(groundSlug: string, name: string): PlacePhoto | undefined {
