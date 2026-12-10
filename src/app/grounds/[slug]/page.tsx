@@ -271,7 +271,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
 
       <section style={{ paddingTop: 0 }}>
         <div className="container">
-          <BookBox place={place} label={g.city} toursHref={groundToursHref[g.slug]} asia={g.country === "India"} note={g.country === "India" ? "Compare prices early: big IPL matches fill hotels fast." : undefined} />
+          <BookBox place={place} label={g.city} airport={g.airport} toursHref={groundToursHref[g.slug]} asia={g.country === "India"} note={g.country === "India" ? "Compare prices early: big IPL matches fill hotels fast." : undefined} />
           {!g.verified && <DraftNotice />}
           <PlaceCredits
             items={[...g.sights.map((x) => x.name), ...g.dayTrips.map((x) => x.name), ...g.eatDrinkAreas.map((x) => x.area)].map((name) => ({ name, photo: placePhoto(g.slug, name) }))}
