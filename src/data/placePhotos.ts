@@ -152,6 +152,10 @@ const placePhotos: Record<string, PlacePhoto> = {
   "wanderers-johannesburg|Rosebank": { src: "/photos/places/wanderers-johannesburg-rosebank.webp", credit: "Photo supplied to T-CAZ" },
   "newlands-cape-town|Constantia wine route": { src: "/photos/places/newlands-cape-town-constantia-wine-route.webp", credit: "Photo supplied to T-CAZ" },
   "newlands-cape-town|Sunset catamaran cruise": { src: "/photos/places/newlands-cape-town-sunset-catamaran-cruise.webp", credit: "Photo supplied to T-CAZ" },
+  "supersport-park-centurion|Irene Village": { src: "/photos/places/supersport-park-centurion-irene-village.webp", credit: "Photo supplied to T-CAZ" },
+  "mangaung-oval-bloemfontein|Second Avenue, Westdene": { src: "/photos/places/mangaung-oval-bloemfontein-second-avenue-westdene.webp", credit: "Photo supplied to T-CAZ" },
+  "harare-sports-club|Sam Levy's Village, Borrowdale": { src: "/photos/places/harare-sports-club-sam-levy-s-village-borrowdale.webp", credit: "Photo supplied to T-CAZ" },
+  "rajiv-gandhi-hyderabad|Banjara Hills & Jubilee Hills": { src: "/photos/places/rajiv-gandhi-hyderabad-banjara-hills-jubilee-hills.webp", credit: "Photo supplied to T-CAZ" },
 };
 
 export function placePhoto(groundSlug: string, name: string): PlacePhoto | undefined {
