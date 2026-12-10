@@ -156,6 +156,7 @@ const placePhotos: Record<string, PlacePhoto> = {
   "mangaung-oval-bloemfontein|Second Avenue, Westdene": { src: "/photos/places/mangaung-oval-bloemfontein-second-avenue-westdene.webp", credit: "Photo supplied to T-CAZ" },
   "harare-sports-club|Sam Levy's Village, Borrowdale": { src: "/photos/places/harare-sports-club-sam-levy-s-village-borrowdale.webp", credit: "Photo supplied to T-CAZ" },
   "rajiv-gandhi-hyderabad|Banjara Hills & Jubilee Hills": { src: "/photos/places/rajiv-gandhi-hyderabad-banjara-hills-jubilee-hills.webp", credit: "Photo supplied to T-CAZ" },
+  "narendra-modi-ahmedabad|SG Highway & Prahlad Nagar": { src: "/photos/places/narendra-modi-ahmedabad-sg-highway-prahlad-nagar.webp", credit: "Photo supplied to T-CAZ" },
 };
 
 export function placePhoto(groundSlug: string, name: string): PlacePhoto | undefined {
