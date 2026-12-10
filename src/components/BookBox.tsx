@@ -25,6 +25,7 @@ export default function BookBox({ place, label, note = "Compare prices early: Wo
         <span>More for your trip:</span>
         <a href={partnerLinks.toursKlook} target="_blank" rel="sponsored noopener">Tours &amp; deals (Klook)</a>
         <a href={partnerLinks.transfersKiwitaxi} target="_blank" rel="sponsored noopener">Airport transfers (Kiwitaxi)</a>
+        <a href={partnerLinks.transfersKlook} target="_blank" rel="sponsored noopener">Airport transfers (Klook)</a>
         {goCity && (
           <a href={partnerLinks.cityPassGoCity} target="_blank" rel="sponsored noopener">City sightseeing passes (Go City)</a>
         )}

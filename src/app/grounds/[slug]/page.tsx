@@ -5,7 +5,7 @@ import { countryFlag, groundSummary, fixturesAt } from "@/data/worldCup2027";
 import { allGrounds, getAnyGround } from "@/data/grounds";
 import { iplTeamAt, ipl } from "@/data/ipl";
 import WcFixtures from "@/components/WcFixtures";
-import { mapsLink, partnerLinks } from "@/lib/booking";
+import { groundToursHref, mapsLink, partnerLinks, placeLink } from "@/lib/booking";
 import BookBox from "@/components/BookBox";
 import SisterBanner from "@/components/SisterBanner";
 import DraftNotice from "@/components/DraftNotice";
@@ -178,7 +178,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
             <h2 className="section-title">See &amp; do</h2>
             <ul className="list">
               {g.sights.map((s) => (
-                <PlaceItem key={s.name} photo={placePhoto(g.slug, s.name)} alt={s.name}><strong>{s.name}</strong><span>{s.why}</span></PlaceItem>
+                <PlaceItem key={s.name} photo={placePhoto(g.slug, s.name)} link={placeLink(g.slug, s.name)} alt={s.name}><strong>{s.name}</strong><span>{s.why}</span></PlaceItem>
               ))}
             </ul>
           </div>
@@ -186,7 +186,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
             <h2 className="section-title">Day trips</h2>
             <ul className="list">
               {g.dayTrips.map((d) => (
-                <PlaceItem key={d.name} photo={placePhoto(g.slug, d.name)} alt={d.name}><strong>{d.name}</strong><span>{d.why}</span></PlaceItem>
+                <PlaceItem key={d.name} photo={placePhoto(g.slug, d.name)} link={placeLink(g.slug, d.name)} alt={d.name}><strong>{d.name}</strong><span>{d.why}</span></PlaceItem>
               ))}
               <li>
                 <strong>Arriving</strong>
@@ -271,7 +271,7 @@ export default async function GroundPage({ params }: { params: Promise<Params> }
 
       <section style={{ paddingTop: 0 }}>
         <div className="container">
-          <BookBox place={place} label={g.city} asia={g.country === "India"} note={g.country === "India" ? "Compare prices early: big IPL matches fill hotels fast." : undefined} />
+          <BookBox place={place} label={g.city} toursHref={groundToursHref[g.slug]} asia={g.country === "India"} note={g.country === "India" ? "Compare prices early: big IPL matches fill hotels fast." : undefined} />
           {!g.verified && <DraftNotice />}
           <PlaceCredits
             items={[...g.sights.map((x) => x.name), ...g.dayTrips.map((x) => x.name), ...g.eatDrinkAreas.map((x) => x.area)].map((name) => ({ name, photo: placePhoto(g.slug, name) }))}

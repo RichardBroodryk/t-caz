@@ -252,6 +252,7 @@ export const grounds: Ground[] = [
       { name: "Cape Point & the peninsula", why: "Chapman's Peak Drive, Boulders and the Cape of Good Hope in one day" },
       { name: "Stellenbosch & Franschhoek", why: "The Winelands, under an hour away" },
       { name: "Hermanus", why: "Southern right whales are usually still around in October and November" },
+      { name: "Constantia wine route", why: "Groot Constantia, South Africa's oldest wine estate, is about 20 minutes' drive from Newlands" },
     ],
     airport: "Cape Town International (CPT), about 20–25 minutes from the city centre.",
     verified: false,

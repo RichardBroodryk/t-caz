@@ -44,7 +44,24 @@ export const partnerLinks = {
   transfersKiwitaxi: "https://kiwitaxi.tpx.lu/foEv2sw8",
   cityPassGoCity: "https://gocity.tpx.lu/RMB4VC7F",
   toursKKday: "https://kkday.tpx.lu/qxMJkOBC",
+  transfersKlook: "https://klook.tpx.lu/ogi3KvD7",
 };
+
+// Klook activity links for specific places (T-CAZ Travelpayouts short links).
+const klookVictoriaFalls = "https://klook.tpx.lu/a62IrHbF";
+const klookWineTram = "https://klook.tpx.lu/J2p1lCcM";
+export const placeLinks: Record<string, { href: string; label: string }> = {
+  "newlands-cape-town|Table Mountain": { href: "https://klook.tpx.lu/ylGvQAIn", label: "Table Mountain & Bo-Kaap day tour (Klook)" },
+  "newlands-cape-town|Stellenbosch & Franschhoek": { href: klookWineTram, label: "Wine tram day tour from Cape Town (Klook)" },
+  "newlands-cape-town|Constantia wine route": { href: "https://klook.tpx.lu/kfNoOJl1", label: "Groot Constantia wine tasting (Klook)" },
+  "boland-park-paarl|Franschhoek Wine Tram": { href: klookWineTram, label: "Wine tram day tour (Klook)" },
+  "victoria-falls|Victoria Falls rainforest walk": { href: klookVictoriaFalls, label: "Victoria Falls tours & activities (Klook)" },
+  "victoria-falls|Zambezi sunset cruise": { href: klookVictoriaFalls, label: "Compare Victoria Falls activities (Klook)" },
+};
+export const placeLink = (groundSlug: string, name: string) => placeLinks[`${groundSlug}|${name}`];
+
+// City-wide tours button for grounds with a specific Klook link.
+export const groundToursHref: Record<string, string> = { "victoria-falls": klookVictoriaFalls };
 
 export function flightsLink() {
   return partnerLinks.flightsKiwi;

@@ -2,13 +2,18 @@ import type { ReactNode } from "react";
 import type { PlacePhoto } from "@/data/placePhotos";
 
 // A list card with an optional small photo on the left.
-export default function PlaceItem({ photo, alt, children }: { photo?: PlacePhoto; alt: string; children: ReactNode }) {
-  if (!photo) return <li>{children}</li>;
+export default function PlaceItem({ photo, alt, link, children }: { photo?: PlacePhoto; alt: string; link?: { href: string; label: string }; children: ReactNode }) {
+  const extra = link && (
+    <span className="inline-links">
+      <a href={link.href} target="_blank" rel="sponsored noopener">{link.label} →</a>
+    </span>
+  );
+  if (!photo) return <li>{children}{extra}</li>;
   return (
     <li className="place-item">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="place-thumb" src={photo.src} alt={alt} width={120} height={80} loading="lazy" title={`Photo: ${photo.credit}`} />
-      <div>{children}</div>
+      <div>{children}{extra}</div>
     </li>
   );
 }

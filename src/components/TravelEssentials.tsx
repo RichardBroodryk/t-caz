@@ -22,6 +22,7 @@ export default function TravelEssentials() {
       links: [
         { label: "Welcome Pickups", href: partnerLinks.transfersWelcomePickups },
         { label: "Kiwitaxi", href: partnerLinks.transfersKiwitaxi },
+        { label: "Klook", href: partnerLinks.transfersKlook },
       ],
     },
     {
