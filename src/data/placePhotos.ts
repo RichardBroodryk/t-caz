@@ -143,6 +143,9 @@ const placePhotos: Record<string, PlacePhoto> = {
   "ekana-lucknow|Aminabad & Chowk": { src: "/photos/places/ekana-lucknow-aminabad-chowk.webp", credit: "Photo supplied to T-CAZ" },
   "queens-sports-club-bulawayo|Suburbs & city centre": { src: "/photos/places/queens-sports-club-bulawayo-suburbs-city-centre.webp", credit: "Photo supplied to T-CAZ" },
   "harare-sports-club|Avondale": { src: "/photos/places/harare-sports-club-avondale.webp", credit: "Photo supplied to T-CAZ" },
+  "buffalo-park-kugompo|Nahoon Reef": { src: "/photos/places/buffalo-park-kugompo-nahoon-reef.webp", credit: "Photo supplied to T-CAZ" },
+  "buffalo-park-kugompo|Vincent": { src: "/photos/places/buffalo-park-kugompo-vincent.webp", credit: "Photo supplied to T-CAZ" },
+  "buffalo-park-kugompo|The Esplanade, Quigney": { src: "/photos/places/buffalo-park-kugompo-the-esplanade-quigney.webp", credit: "Photo supplied to T-CAZ" },
 };
 
 export function placePhoto(groundSlug: string, name: string): PlacePhoto | undefined {
