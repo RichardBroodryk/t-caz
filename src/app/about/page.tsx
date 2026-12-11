@@ -78,6 +78,10 @@ export default function AboutPage() {
             This address is shared by T-CAZ and its sister site{" "}
             <a href={site.trazUrl}>T-RAZ</a>.
           </p>
+          <p>
+            Follow us on TikTok:{" "}
+            <a href={site.tiktokUrl} target="_blank" rel="noopener me">@raz69148</a>
+          </p>
           <p>Site builder: RF Broodryk.</p>
 
           <h2>Accuracy</h2>

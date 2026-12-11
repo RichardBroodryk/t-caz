@@ -8,4 +8,5 @@ export const site = {
   url: "https://www.t-caz.co.za",
   trazUrl: "https://www.t-raz.co.za",
   razUrl: "https://www.rugbyanthemzone.com",
+  tiktokUrl: "https://www.tiktok.com/@raz69148",
 };
